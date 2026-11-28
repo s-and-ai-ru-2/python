@@ -1,0 +1,125 @@
+{
+  "task": "R36-T035",
+  "resolved_paths": {
+    "solution": "variable_length_quantity.py",
+    "test": "variable_length_quantity_test.py",
+    "example": ".meta/example.py"
+  },
+  "command": "/opt/homebrew/opt/python@3.15/bin/python3.15 -m pytest -q variable_length_quantity_test.py",
+  "tool_versions": {
+    "python": "3.15.2",
+    "pytest": "pytest 9.2.0"
+  },
+  "expected": {
+    "return_code": 0,
+    "passed_count_gt_zero": true
+  },
+  "actual": {
+    "return_code": 0,
+    "passed_count": 31,
+    "stdout": "...............................                                          [100%]\n31 passed in 0.01s",
+    "stderr": ""
+  },
+  "scaling_measurements": {
+    "repetitions": 7,
+    "calls_per_repetition": 10000,
+    "cases": [
+      {
+        "label": "1-byte (7-bit max)",
+        "input_hex": "0x7f",
+        "output_bytes_k": 1,
+        "expected": [
+          127
+        ],
+        "actual": [
+          127
+        ],
+        "operations": {
+          "while_iterations": 0,
+          "bit_shifts": 1,
+          "bitwise_masks_and_ors": 1,
+          "list_appends": 0,
+          "reverse_slice_elements": 1
+        },
+        "repetitions_ns_per_call": [
+          69.2,
+          68.81,
+          69.62,
+          70.43,
+          69.86,
+          69.98,
+          70.92
+        ],
+        "median_ns_per_call": 69.86
+      },
+      {
+        "label": "3-byte (21-bit max)",
+        "input_hex": "0x1fffff",
+        "output_bytes_k": 3,
+        "expected": [
+          255,
+          255,
+          127
+        ],
+        "actual": [
+          255,
+          255,
+          127
+        ],
+        "operations": {
+          "while_iterations": 2,
+          "bit_shifts": 3,
+          "bitwise_masks_and_ors": 5,
+          "list_appends": 2,
+          "reverse_slice_elements": 3
+        },
+        "repetitions_ns_per_call": [
+          130.57,
+          130.97,
+          130.34,
+          131.45,
+          131.09,
+          131.55,
+          132.42
+        ],
+        "median_ns_per_call": 131.09
+      },
+      {
+        "label": "5-byte (32-bit uint32 max)",
+        "input_hex": "0xffffffff",
+        "output_bytes_k": 5,
+        "expected": [
+          143,
+          255,
+          255,
+          255,
+          127
+        ],
+        "actual": [
+          143,
+          255,
+          255,
+          255,
+          127
+        ],
+        "operations": {
+          "while_iterations": 4,
+          "bit_shifts": 5,
+          "bitwise_masks_and_ors": 9,
+          "list_appends": 4,
+          "reverse_slice_elements": 5
+        },
+        "repetitions_ns_per_call": [
+          199.26,
+          196.17,
+          199.77,
+          198.14,
+          200.11,
+          200.83,
+          198.72
+        ],
+        "median_ns_per_call": 199.26
+      }
+    ]
+  }
+}
