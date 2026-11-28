@@ -1,0 +1,85 @@
+{
+  "task": "R36-T031",
+  "resolved_paths": {
+    "solution": "minesweeper.py",
+    "test": "minesweeper_test.py",
+    "example": ".meta/example.py",
+    "tests_toml": ".meta/tests.toml"
+  },
+  "tool_versions": {
+    "python": "3.15.2",
+    "pytest": "pytest 9.2.0"
+  },
+  "toml_summary": {
+    "parsed_ok": true,
+    "before": {
+      "total": 12,
+      "included": 12,
+      "excluded": 0
+    },
+    "after": {
+      "total": 12,
+      "included": 12,
+      "excluded": 0
+    }
+  },
+  "selected_uuid_checks": {
+    "0c5ec4bd-dea7-4138-8651-1203e1cb9f44": {
+      "description": "no rows",
+      "include": true,
+      "test_name": "test_no_rows",
+      "input": [],
+      "expected": [],
+      "actual": [],
+      "rationale": "Included (include=true by default). Handled directly by the early guard `if not minefield: return []` in `annotate()`, returning an empty list without indexing `minefield[0]`."
+    },
+    "650ac4c0-ad6b-4b41-acde-e4ea5852c3b8": {
+      "description": "no columns",
+      "include": true,
+      "test_name": "test_no_columns",
+      "input": [
+        ""
+      ],
+      "expected": [
+        ""
+      ],
+      "actual": [
+        ""
+      ],
+      "rationale": "Included (include=true by default). Passes `verify_board([''])` with `row_len = len(minefield[0]) == 0`; the inner `range(row_len)` loop does not execute, and `[''.join(row) for row in board]` returns `['']`."
+    },
+    "6fbf8f6d-a03b-42c9-9a58-b489e9235478": {
+      "description": "no mines",
+      "include": true,
+      "test_name": "test_no_mines",
+      "input": [
+        "   ",
+        "   ",
+        "   "
+      ],
+      "expected": [
+        "   ",
+        "   ",
+        "   "
+      ],
+      "actual": [
+        "   ",
+        "   ",
+        "   "
+      ],
+      "rationale": "Included (include=true by default). Every cell is `' '` and has `counts == 0` across adjacent slices (`minefield[...][low:high].count('*')`), triggering `if counts == 0: continue` so spaces remain unchanged."
+    }
+  },
+  "pytest_run": {
+    "command": "/opt/homebrew/opt/python@3.15/bin/python3.15 -m pytest -q minesweeper_test.py",
+    "expected": {
+      "return_code": 0,
+      "passed_count_gt_zero": true
+    },
+    "actual": {
+      "return_code": 0,
+      "passed_count": 15,
+      "stdout": "...............                                                          [100%]\n15 passed in 0.01s"
+    }
+  }
+}
