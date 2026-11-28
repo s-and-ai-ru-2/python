@@ -12,14 +12,21 @@ class Cipher:
             key = ''.join(random.choice(ascii_lowercase) for _ in range(100))
         self.key = key
 
+    def _shift_char(self, character, key_char, direction):
+        base = ord('a')
+        char_offset = ord(character) - base
+        key_offset = ord(key_char) - base
+        shifted = (char_offset + direction * key_offset) % 26
+        return chr(base + shifted)
+
     def encode(self, text):
         return ''.join(
-            chr(((ord(character) - 2 * ord('a') + ord(key)) % 26) + ord('a'))
-            for character, key in zip(text, cycle(self.key))
+            self._shift_char(character, key_char, direction=1)
+            for character, key_char in zip(text, cycle(self.key))
         )
 
     def decode(self, text):
         return ''.join(
-            chr(((ord(character) - ord(key) + 26) % 26) + ord('a'))
-            for character, key in zip(text, cycle(self.key))
+            self._shift_char(character, key_char, direction=-1)
+            for character, key_char in zip(text, cycle(self.key))
         )
