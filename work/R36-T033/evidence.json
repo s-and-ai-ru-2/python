@@ -1,0 +1,43 @@
+{
+  "task": "R36-T033",
+  "resolved_paths": {
+    "solution": "grep.py",
+    "test": "grep_test.py",
+    "example": ".meta/example.py"
+  },
+  "tool_versions": {
+    "python": "3.15.2",
+    "pytest": "pytest 9.2.0"
+  },
+  "original_run": {
+    "command": "/opt/homebrew/opt/python@3.15/bin/python3.15 -m pytest -q grep_test.py",
+    "expected": {
+      "return_code": 0,
+      "passed_count_gt_zero": true
+    },
+    "actual": {
+      "return_code": 0,
+      "passed_count": 25,
+      "stdout": ".........................                                                [100%]\n25 passed in 0.02s"
+    }
+  },
+  "mutant_run": {
+    "mutation": "In matches(), omitted pattern = pattern.lower() when '-i' flag is set",
+    "rejecting_test": "test_one_file_one_match_case_insensitive_flag",
+    "command": "/opt/homebrew/opt/python@3.15/bin/python3.15 -m pytest -q grep_test.py -k test_one_file_one_match_case_insensitive_flag",
+    "expected": {
+      "return_code_nonzero": true
+    },
+    "actual": {
+      "return_code": 1,
+      "stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n____________ GrepTest.test_one_file_one_match_case_insensitive_flag ____________\n\nself = <grep_test.GrepTest testMethod=test_one_file_one_match_case_insensitive_flag>\nmock_file = <MagicMock name='StringIO' id='4483902032'>\nmock_open = <MagicMock name='open' id='4483903376'>\n\n    def test_one_file_one_match_case_insensitive_flag(self, mock_file, mock_open):\n>       self.assertMultiLineEqual(\n            grep(\"FORBIDDEN\", \"-i\", [\"paradise-lost.txt\"]),\n            \"Of that Forbidden Tree, whose mortal tast\\n\",\n        )\nE       AssertionError: '' != 'Of that Forbidden Tree, whose mortal tast\\n'\nE       + Of that Forbidden Tree, whose mortal tast\n\ngrep_test.py:66: AssertionError\n=========================== short test summary info ============================\nFAILED grep_test.py::GrepTest::test_one_file_one_match_case_insensitive_flag\n1 failed, 24 deselected in 0.01s"
+    }
+  },
+  "minimal_diagnostic_case": {
+    "call": "matches(line='a\\n', pattern='A', flags='-i')",
+    "expected_original": true,
+    "actual_original": true,
+    "expected_mutant": false,
+    "actual_mutant": false
+  }
+}
