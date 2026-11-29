@@ -1,0 +1,38 @@
+{
+  "python": {
+    "command": [
+      "python3",
+      "--version"
+    ],
+    "returncode": 0,
+    "output": "Python 3.14.7"
+  },
+  "pytest": {
+    "command": [
+      "python3",
+      "-m",
+      "pytest",
+      "--version"
+    ],
+    "returncode": 0,
+    "output": "pytest 9.2.0"
+  },
+  "pytest_subtests": {
+    "command": [
+      "python3",
+      "-c",
+      "import importlib.metadata as m; print(m.version('pytest-subtests'))"
+    ],
+    "returncode": 0,
+    "output": "0.15.0"
+  },
+  "git": {
+    "command": [
+      "git",
+      "--version"
+    ],
+    "returncode": 0,
+    "output": "git version 2.50.1 (Apple Git-155)"
+  },
+  "configlet": null
+}
