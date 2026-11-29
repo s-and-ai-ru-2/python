@@ -1,0 +1,23 @@
+{
+  "committed_test_matches": false,
+  "exercise": "resistor-color",
+  "generated_test_count": 4,
+  "generated_test_names": [
+    "test_black",
+    "test_colors",
+    "test_orange",
+    "test_white"
+  ],
+  "included_case_count": 4,
+  "learner_stub_unchanged": true,
+  "learner_stub_unsolved": true,
+  "normalized_generated_sha256": "03c9290d66b63150f389cd4b80f11fa54811cf44be49aec57d1fde7bb5eb3918",
+  "pytest_count": 4,
+  "pytest_names": [
+    "test_black",
+    "test_colors",
+    "test_orange",
+    "test_white"
+  ],
+  "specifications_commit": "58a752d5d7678acddf1e8b11009319eaec364520"
+}
