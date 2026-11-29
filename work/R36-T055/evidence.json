@@ -1,0 +1,20 @@
+{
+  "operation_count": "n + 3m (n isalnum calls, then 3 character passes over m retained characters)",
+  "measurements": [
+    {
+      "n": 1000,
+      "m": 546,
+      "operation_count": 2638
+    },
+    {
+      "n": 10000,
+      "m": 5455,
+      "operation_count": 26365
+    },
+    {
+      "n": 100000,
+      "m": 54546,
+      "operation_count": 263638
+    }
+  ]
+}

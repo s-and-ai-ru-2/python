@@ -6,6 +6,8 @@ trtbl = str.maketrans(ascii_lowercase, ascii_lowercase[::-1])
 
 
 def base_trans(text):
+    # Invariant: retain alphanumeric characters, lowercase them, then translate.
+    # This takes O(n) time and O(n) temporary space.
     return ''.join([character for character in text if character.isalnum()]).lower().translate(trtbl)
 
 
