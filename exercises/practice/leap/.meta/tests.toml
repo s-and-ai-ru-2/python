@@ -4,12 +4,15 @@
 
 [6466b30d-519c-438e-935d-388224ab5223]
 description = "year not divisible by 4 in common year"
+comment = "test_year_not_divisible_by_4_in_common_year uses 2015 % 4 != 0 to check that a year not divisible by 4 is common."
 
 [ac227e82-ee82-4a09-9eb6-4f84331ffdb0]
 description = "year divisible by 2, not divisible by 4 in common year"
+comment = "test_year_divisible_by_2_not_divisible_by_4_in_common_year uses 1970 % 2 and 1970 % 4 to check that being even does not make a year divisible by 4."
 
 [4fe9b84c-8e65-489e-970b-856d60b8b78e]
 description = "year divisible by 4, not divisible by 100 in leap year"
+comment = "test_year_divisible_by_4_not_divisible_by_100_in_leap_year uses 1996 % 4 and 1996 % 100 to check that a non-century multiple of 4 is a leap year."
 
 [7fc6aed7-e63c-48f5-ae05-5fe182f60a5d]
 description = "year divisible by 4 and 5 is still a leap year"

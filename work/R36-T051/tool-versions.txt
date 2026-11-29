@@ -1,0 +1,4 @@
+python3 --version (exit 0):
+Python 3.14.7
+python3 -m pytest --version (exit 0):
+pytest 9.2.0

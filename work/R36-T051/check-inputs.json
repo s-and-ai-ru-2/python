@@ -1,0 +1,87 @@
+{
+  "exercise": "exercises/practice/leap",
+  "config_path": "exercises/practice/leap/.meta/config.json",
+  "solution_paths": [
+    "leap.py"
+  ],
+  "test_paths": [
+    "leap_test.py"
+  ],
+  "example_paths": [
+    ".meta/example.py"
+  ],
+  "expected_test_count": 9,
+  "required_comment_uuids": [
+    "4fe9b84c-8e65-489e-970b-856d60b8b78e",
+    "6466b30d-519c-438e-935d-388224ab5223",
+    "ac227e82-ee82-4a09-9eb6-4f84331ffdb0"
+  ],
+  "included_excluded_counts_from_HEAD_tilde_1": {
+    "included": 9,
+    "excluded": 0
+  },
+  "current_included_excluded_counts": {
+    "included": 9,
+    "excluded": 0
+  },
+  "effective_include_values_match_HEAD_tilde_1": true,
+  "baseline_comment_uuids": [],
+  "current_comment_uuids": [
+    "4fe9b84c-8e65-489e-970b-856d60b8b78e",
+    "6466b30d-519c-438e-935d-388224ab5223",
+    "ac227e82-ee82-4a09-9eb6-4f84331ffdb0"
+  ],
+  "added_comment_uuids": [
+    "4fe9b84c-8e65-489e-970b-856d60b8b78e",
+    "6466b30d-519c-438e-935d-388224ab5223",
+    "ac227e82-ee82-4a09-9eb6-4f84331ffdb0"
+  ],
+  "removed_comment_uuids": [],
+  "test_inputs_and_expected_values": [
+    {
+      "test": "test_year_not_divisible_by_4_in_common_year",
+      "year": 2015,
+      "expected": false
+    },
+    {
+      "test": "test_year_divisible_by_2_not_divisible_by_4_in_common_year",
+      "year": 1970,
+      "expected": false
+    },
+    {
+      "test": "test_year_divisible_by_4_not_divisible_by_100_in_leap_year",
+      "year": 1996,
+      "expected": true
+    },
+    {
+      "test": "test_year_divisible_by_4_and_5_is_still_a_leap_year",
+      "year": 1960,
+      "expected": true
+    },
+    {
+      "test": "test_year_divisible_by_100_not_divisible_by_400_in_common_year",
+      "year": 2100,
+      "expected": false
+    },
+    {
+      "test": "test_year_divisible_by_100_but_not_by_3_is_still_not_a_leap_year",
+      "year": 1900,
+      "expected": false
+    },
+    {
+      "test": "test_year_divisible_by_400_is_leap_year",
+      "year": 2000,
+      "expected": true
+    },
+    {
+      "test": "test_year_divisible_by_400_but_not_by_125_is_still_a_leap_year",
+      "year": 2400,
+      "expected": true
+    },
+    {
+      "test": "test_year_divisible_by_200_not_divisible_by_400_in_common_year",
+      "year": 1800,
+      "expected": false
+    }
+  ]
+}

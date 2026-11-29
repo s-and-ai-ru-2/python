@@ -1,0 +1,23 @@
+{
+  "expected": {
+    "test_count": 9,
+    "pytest_exit_code": 0,
+    "required_comments_present": true,
+    "include_values_match_HEAD_tilde_1": true,
+    "comments_match_baseline_plus_three": true
+  },
+  "actual": {
+    "command": "python3 -m pytest -q",
+    "returncode": 0,
+    "stdout": ".........                                                                [100%]\n9 passed in <duration>\n",
+    "stderr": "",
+    "test_count": 9
+  },
+  "checks": {
+    "required_comments_present": true,
+    "include_values_match_HEAD_tilde_1": true,
+    "comments_match_baseline_plus_three": true,
+    "test_count": 9
+  },
+  "errors": []
+}
