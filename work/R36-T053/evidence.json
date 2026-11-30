@@ -1,0 +1,33 @@
+{
+  "expected_test_count": 14,
+  "included_toml_cases": 14,
+  "learner_stub_unchanged": true,
+  "mutant": {
+    "failed": 1,
+    "failed_test": "test_callbacks_should_not_be_called_if_dependencies_change_but_output_value_doesn_t_change",
+    "passed": 13,
+    "scenario": {
+      "callbacks": [
+        2,
+        1
+      ],
+      "final_value": 1,
+      "initial_value": 1
+    }
+  },
+  "original": {
+    "failed": 0,
+    "passed": 14,
+    "required_tests": {
+      "test_an_input_cell_s_value_can_be_set": "PASSED",
+      "test_compute_cells_calculate_initial_value": "PASSED",
+      "test_input_cells_have_a_value": "PASSED"
+    },
+    "scenario": {
+      "callbacks": [],
+      "final_value": 1,
+      "initial_value": 1
+    }
+  },
+  "purpose": "mutation test against a disposable copy of the reference"
+}
