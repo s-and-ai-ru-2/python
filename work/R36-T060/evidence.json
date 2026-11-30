@@ -1,0 +1,356 @@
+{
+  "task": "R36-T060",
+  "exercise": "exercises/practice/rail-fence-cipher",
+  "generated_at": "2026-11-30T14:22:14+00:00",
+  "status": "pass",
+  "tool_versions": {
+    "python": "3.9.6",
+    "implementation": "CPython",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "pytest": "pytest 8.4.2",
+    "pytest_subtests": "not installed (not needed: rail_fence_cipher_test.py uses no subtests)",
+    "git_head": "479f11b44b02337b0413e805b948491c2179615a"
+  },
+  "paths_from_config_json": {
+    "solution": "rail_fence_cipher.py",
+    "test": "rail_fence_cipher_test.py",
+    "example": ".meta/example.py"
+  },
+  "enabled_cases": {
+    "count_from_tests_toml": 6,
+    "test_functions": [
+      "test_decode_with_five_rails",
+      "test_decode_with_six_rails",
+      "test_decode_with_three_rails",
+      "test_encode_with_ending_in_the_middle",
+      "test_encode_with_three_rails",
+      "test_encode_with_two_rails"
+    ]
+  },
+  "working_tree": {
+    "exercise_sha256_before": "f500195864e115e22927762bd6f7c60fd9872fd0da4a0869662178c87b60175c",
+    "exercise_sha256_after": "f500195864e115e22927762bd6f7c60fd9872fd0da4a0869662178c87b60175c"
+  },
+  "negative_controls_rejected_with": {
+    "assertion_failure (mutant skips sorting by rail)": "mutant: pytest exited with 1 (3 failed, 3 passed in 0.01s)",
+    "zero_test_run (pytest -k no_such_case)": "zero-test run: pytest exited with 5 (6 deselected in 0.00s)",
+    "zero_tests_with_exit_0 (synthetic)": "synthetic zero: zero tests were executed",
+    "non_zero_exit_with_all_passed (synthetic)": "synthetic exit: pytest exited with 1 (6 passed)"
+  },
+  "expected_vs_actual": {
+    "test_encode_with_two_rails": {
+      "function": "encode",
+      "message": "XOXOXOXOXOXOXOXOXO",
+      "rails": 2,
+      "expected": "XXXXXXXXXOOOOOOOOO",
+      "actual": {
+        "returned": "XXXXXXXXXOOOOOOOOO"
+      },
+      "match": true
+    },
+    "test_encode_with_three_rails": {
+      "function": "encode",
+      "message": "WEAREDISCOVEREDFLEEATONCE",
+      "rails": 3,
+      "expected": "WECRLTEERDSOEEFEAOCAIVDEN",
+      "actual": {
+        "returned": "WECRLTEERDSOEEFEAOCAIVDEN"
+      },
+      "match": true
+    },
+    "test_encode_with_ending_in_the_middle": {
+      "function": "encode",
+      "message": "EXERCISES",
+      "rails": 4,
+      "expected": "ESXIEECSR",
+      "actual": {
+        "returned": "ESXIEECSR"
+      },
+      "match": true
+    },
+    "test_decode_with_three_rails": {
+      "function": "decode",
+      "message": "TEITELHDVLSNHDTISEIIEA",
+      "rails": 3,
+      "expected": "THEDEVILISINTHEDETAILS",
+      "actual": {
+        "returned": "THEDEVILISINTHEDETAILS"
+      },
+      "match": true
+    },
+    "test_decode_with_five_rails": {
+      "function": "decode",
+      "message": "EIEXMSMESAORIWSCE",
+      "rails": 5,
+      "expected": "EXERCISMISAWESOME",
+      "actual": {
+        "returned": "EXERCISMISAWESOME"
+      },
+      "match": true
+    },
+    "test_decode_with_six_rails": {
+      "function": "decode",
+      "message": "133714114238148966225439541018335470986172518171757571896261",
+      "rails": 6,
+      "expected": "112358132134558914423337761098715972584418167651094617711286",
+      "actual": {
+        "returned": "112358132134558914423337761098715972584418167651094617711286"
+      },
+      "match": true
+    }
+  },
+  "decision_table": {
+    "test_encode_with_two_rails": {
+      "cells": [
+        "`test_encode_with_two_rails`",
+        "`\"XOXOXOXOXOXOXOXOXO\"` (18)",
+        "`2`",
+        "2",
+        "9 full strokes, last character on rail 1",
+        "`XXXXXXXXX` \u00b7 `OOOOOOOOO`",
+        "`\"XXXXXXXXXOOOOOOOOO\"`"
+      ],
+      "computed": {
+        "stroke": 2,
+        "full_strokes": 9,
+        "extra": 0,
+        "last_rail": 1,
+        "rails": [
+          "XXXXXXXXX",
+          "OOOOOOOOO"
+        ]
+      },
+      "checks": {
+        "message_matches_test": true,
+        "length_matches": true,
+        "rails_match_test": true,
+        "stroke_length": true,
+        "where_it_ends": true,
+        "rail_contents": true,
+        "expected_matches_test": true,
+        "reference_agrees": true,
+        "independent_zigzag_agrees": true
+      }
+    },
+    "test_encode_with_three_rails": {
+      "cells": [
+        "`test_encode_with_three_rails`",
+        "`\"WEAREDISCOVEREDFLEEATONCE\"` (25)",
+        "`3`",
+        "4",
+        "6 full strokes + 1, last character on rail 0",
+        "`WECRLTE` \u00b7 `ERDSOEEFEAOC` \u00b7 `AIVDEN`",
+        "`\"WECRLTEERDSOEEFEAOCAIVDEN\"`"
+      ],
+      "computed": {
+        "stroke": 4,
+        "full_strokes": 6,
+        "extra": 1,
+        "last_rail": 0,
+        "rails": [
+          "WECRLTE",
+          "ERDSOEEFEAOC",
+          "AIVDEN"
+        ]
+      },
+      "checks": {
+        "message_matches_test": true,
+        "length_matches": true,
+        "rails_match_test": true,
+        "stroke_length": true,
+        "where_it_ends": true,
+        "rail_contents": true,
+        "expected_matches_test": true,
+        "reference_agrees": true,
+        "independent_zigzag_agrees": true
+      }
+    },
+    "test_encode_with_ending_in_the_middle": {
+      "cells": [
+        "`test_encode_with_ending_in_the_middle`",
+        "`\"EXERCISES\"` (9)",
+        "`4`",
+        "6",
+        "1 full stroke + 3, last character on rail 2",
+        "`ES` \u00b7 `XIE` \u00b7 `ECS` \u00b7 `R`",
+        "`\"ESXIEECSR\"`"
+      ],
+      "computed": {
+        "stroke": 6,
+        "full_strokes": 1,
+        "extra": 3,
+        "last_rail": 2,
+        "rails": [
+          "ES",
+          "XIE",
+          "ECS",
+          "R"
+        ]
+      },
+      "checks": {
+        "message_matches_test": true,
+        "length_matches": true,
+        "rails_match_test": true,
+        "stroke_length": true,
+        "where_it_ends": true,
+        "rail_contents": true,
+        "expected_matches_test": true,
+        "reference_agrees": true,
+        "independent_zigzag_agrees": true
+      }
+    },
+    "position_table (ending in the middle)": {
+      "letters": [
+        "E",
+        "X",
+        "E",
+        "R",
+        "C",
+        "I",
+        "S",
+        "E",
+        "S"
+      ],
+      "rails": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "2",
+        "1",
+        "0",
+        "1",
+        "2"
+      ]
+    }
+  },
+  "no_extra_rules": {
+    "no_exception_coercion_or_ordering_rule_imposed": true,
+    "has_unspecified_section": true,
+    "unspecified_names_few_rails": true,
+    "unspecified_names_empty_message": true,
+    "unspecified_names_spaces": true,
+    "unspecified_says_no_required_error": true
+  },
+  "unspecified_inputs_reference_behaviour": {
+    "note": "Informational only: the exercise does not specify these, so nothing is asserted.",
+    "results": {
+      "encode('', 3)": {
+        "returned": ""
+      },
+      "encode('HELLO', 1)": {
+        "returned": "HELLO"
+      },
+      "encode('HELLO', 0)": {
+        "returned": ""
+      },
+      "encode('HELLO', -1)": {
+        "returned": ""
+      },
+      "encode('WE ARE', 3)": {
+        "returned": "WREAE "
+      },
+      "decode('', 3)": {
+        "returned": ""
+      }
+    }
+  },
+  "follows_from_description": {
+    "encode('HI', 5)": {
+      "returned": "HI"
+    }
+  },
+  "pytest_runs": {
+    "reference": {
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--junitxml=<scratch>/junit.xml",
+        "rail_fence_cipher_test.py"
+      ],
+      "returncode": 0,
+      "summary": "6 passed in 0.01s",
+      "executed": 6,
+      "cases": {
+        "test_decode_with_five_rails": "passed",
+        "test_decode_with_six_rails": "passed",
+        "test_decode_with_three_rails": "passed",
+        "test_encode_with_ending_in_the_middle": "passed",
+        "test_encode_with_three_rails": "passed",
+        "test_encode_with_two_rails": "passed"
+      },
+      "stderr_tail": []
+    },
+    "learner_stub": {
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--junitxml=<scratch>/junit.xml",
+        "rail_fence_cipher_test.py"
+      ],
+      "returncode": 1,
+      "summary": "6 failed in 0.02s",
+      "executed": 6,
+      "cases": {
+        "test_decode_with_five_rails": "failed",
+        "test_decode_with_six_rails": "failed",
+        "test_decode_with_three_rails": "failed",
+        "test_encode_with_ending_in_the_middle": "failed",
+        "test_encode_with_three_rails": "failed",
+        "test_encode_with_two_rails": "failed"
+      },
+      "stderr_tail": []
+    },
+    "mutant_unsorted_rails": {
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--junitxml=<scratch>/junit.xml",
+        "rail_fence_cipher_test.py"
+      ],
+      "returncode": 1,
+      "summary": "3 failed, 3 passed in 0.01s",
+      "executed": 6,
+      "cases": {
+        "test_decode_with_five_rails": "passed",
+        "test_decode_with_six_rails": "passed",
+        "test_decode_with_three_rails": "passed",
+        "test_encode_with_ending_in_the_middle": "failed",
+        "test_encode_with_three_rails": "failed",
+        "test_encode_with_two_rails": "failed"
+      },
+      "stderr_tail": []
+    },
+    "zero_test_run": {
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--junitxml=<scratch>/junit.xml",
+        "-k",
+        "no_such_case",
+        "rail_fence_cipher_test.py"
+      ],
+      "returncode": 5,
+      "summary": "6 deselected in 0.00s",
+      "executed": 0,
+      "cases": {},
+      "stderr_tail": []
+    }
+  }
+}
