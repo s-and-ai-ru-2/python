@@ -1,0 +1,38 @@
+{
+  "task": "R36-T037",
+  "exercise": "circular-buffer",
+  "resolved_paths": {
+    "solution": "circular_buffer.py",
+    "test": "circular_buffer_test.py",
+    "example": ".meta/example.py",
+    "hints": ".docs/hints.md"
+  },
+  "tool_versions": {
+    "python": "3.14.7",
+    "pytest": "pytest 9.2.0"
+  },
+  "required_test_cases": [
+    "test_reading_empty_buffer_should_fail",
+    "test_can_read_an_item_just_written",
+    "test_each_item_may_only_be_read_once"
+  ],
+  "micro_examples": {
+    "correct": {
+      "is_buffer_error": true,
+      "args_0": "Circular buffer is full",
+      "expected_is_buffer_error": true
+    },
+    "pitfall": {
+      "is_buffer_error": false,
+      "expected_is_buffer_error": false
+    }
+  },
+  "pytest_run": {
+    "command": "/opt/homebrew/opt/python@3.14/bin/python3.14 -m pytest -q circular_buffer_test.py",
+    "return_code": 0,
+    "passed_count": 14,
+    "stdout": "..............                                                           [100%]\n14 passed in 0.01s"
+  },
+  "learner_stub_unsolved": true,
+  "learner_stub_unchanged": true
+}

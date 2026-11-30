@@ -1,0 +1,34 @@
+{
+  "task": "R36-T036",
+  "exercise": "diffie-hellman",
+  "resolved_paths": {
+    "solution": "diffie_hellman.py",
+    "test": "diffie_hellman_test.py",
+    "example": ".meta/example.py",
+    "hints": ".docs/hints.md"
+  },
+  "tool_versions": {
+    "python": "3.14.7",
+    "pytest": "pytest 9.2.0"
+  },
+  "required_test_cases": [
+    "test_private_key_is_greater_than_1_and_less_than_p",
+    "test_private_key_is_random",
+    "test_can_calculate_public_key_using_private_key"
+  ],
+  "reference_run": {
+    "command": "/opt/homebrew/opt/python@3.14/bin/python3.14 -m pytest -q diffie_hellman_test.py",
+    "return_code": 0,
+    "passed_count": 6,
+    "stdout": "......                                                      [100%]\n6 passed, 13 subtests passed in 0.00s"
+  },
+  "alternative_run": {
+    "command": "/opt/homebrew/opt/python@3.14/bin/python3.14 -m pytest -q diffie_hellman_test.py",
+    "return_code": 0,
+    "passed_count": 6,
+    "stdout": "......                                                      [100%]\n6 passed, 13 subtests passed in 0.01s"
+  },
+  "both_passed_same_test_count": true,
+  "learner_stub_unsolved": true,
+  "learner_stub_unchanged": true
+}

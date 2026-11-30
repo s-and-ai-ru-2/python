@@ -1,0 +1,49 @@
+{
+  "task": "R36-T039",
+  "exercise": "isogram",
+  "resolved_paths": {
+    "solution": "isogram.py",
+    "test": "isogram_test.py",
+    "example": ".meta/example.py",
+    "tool": "tools/course_checks/r36-t039.py",
+    "doc": "docs/maintenance/isogram.md"
+  },
+  "tool_versions": {
+    "python": "3.14.7",
+    "pytest": "pytest 9.2.0"
+  },
+  "required_test_cases": [
+    "test_empty_string",
+    "test_isogram_with_only_lower_case_characters",
+    "test_word_with_one_duplicated_character"
+  ],
+  "scenarios": {
+    "real_reference": {
+      "return_code": 0,
+      "passed_count": 14,
+      "expected_return_code": 0,
+      "scratch_cleaned": true,
+      "hash_preserved": true
+    },
+    "failing_reference": {
+      "return_code": 1,
+      "failed_count": 6,
+      "expected_nonzero_return": true,
+      "scratch_cleaned": true,
+      "hash_preserved": true
+    },
+    "empty_test_selection": {
+      "return_code": 5,
+      "passed_count": 0,
+      "expected_zero_tests": true,
+      "scratch_cleaned": true,
+      "hash_preserved": true
+    }
+  },
+  "learner_file_integrity": {
+    "initial_sha256": "45c3fed548692cf328d05f9411340f1fe87799b40e0cb8714dfebf09cde8dd72",
+    "final_sha256": "45c3fed548692cf328d05f9411340f1fe87799b40e0cb8714dfebf09cde8dd72",
+    "unbroken_across_all_runs": true,
+    "learner_stub_unsolved": true
+  }
+}
