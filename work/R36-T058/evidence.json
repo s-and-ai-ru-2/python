@@ -1,0 +1,575 @@
+{
+  "task": "R36-T058",
+  "exercise": "exercises/practice/change",
+  "generated_at": "2026-11-30T14:13:26+00:00",
+  "status": "pass",
+  "tool_versions": {
+    "python": "3.9.6",
+    "implementation": "CPython",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "pytest": "pytest 8.4.2",
+    "pytest_subtests": "not installed (not needed: change_test.py uses no subtests)",
+    "git_head": "479f11b44b02337b0413e805b948491c2179615a"
+  },
+  "paths_from_config_json": {
+    "solution": "change.py",
+    "test": "change_test.py",
+    "example": ".meta/example.py"
+  },
+  "enabled_cases": {
+    "count_from_tests_toml": 13,
+    "test_functions": [
+      "test_a_greedy_approach_is_not_optimal",
+      "test_another_possible_change_without_unit_coins_available",
+      "test_cannot_find_negative_change_values",
+      "test_change_for_1_cent",
+      "test_change_with_lilliputian_coins",
+      "test_change_with_lower_elbonia_coins",
+      "test_error_if_no_combination_can_add_up_to_target",
+      "test_error_testing_for_change_smaller_than_the_smallest_of_coins",
+      "test_large_target_values",
+      "test_multiple_coin_change",
+      "test_no_coins_make_0_change",
+      "test_possible_change_without_unit_coins_available",
+      "test_single_coin_change"
+    ]
+  },
+  "working_tree": {
+    "exercise_sha256_before": "19570367483080b50d99ac260fc61ee2ce6eb145171f6e3c5deeb05e773c01c2",
+    "exercise_sha256_after": "19570367483080b50d99ac260fc61ee2ce6eb145171f6e3c5deeb05e773c01c2",
+    "config_json_changed": false
+  },
+  "negative_controls_rejected_with": {
+    "assertion_failure (mutant: coin < change instead of <=)": "mutant: pytest exited with 1 (9 failed, 4 passed in 0.03s)",
+    "zero_test_run (pytest -k no_such_case)": "zero-test run: pytest exited with 5 (13 deselected in 0.00s)",
+    "zero_tests_with_exit_0 (synthetic)": "synthetic zero: zero tests were executed",
+    "non_zero_exit_with_all_passed (synthetic)": "synthetic exit: pytest exited with 1 (13 passed)"
+  },
+  "expected_vs_actual": {
+    "test_change_for_1_cent": {
+      "coins": [
+        1,
+        5,
+        10,
+        25
+      ],
+      "target": 1,
+      "expected": [
+        1
+      ],
+      "actual": [
+        1
+      ],
+      "match": true
+    },
+    "test_single_coin_change": {
+      "coins": [
+        1,
+        5,
+        10,
+        25,
+        100
+      ],
+      "target": 25,
+      "expected": [
+        25
+      ],
+      "actual": [
+        25
+      ],
+      "match": true
+    },
+    "test_multiple_coin_change": {
+      "coins": [
+        1,
+        5,
+        10,
+        25,
+        100
+      ],
+      "target": 15,
+      "expected": [
+        5,
+        10
+      ],
+      "actual": [
+        5,
+        10
+      ],
+      "match": true
+    },
+    "test_change_with_lilliputian_coins": {
+      "coins": [
+        1,
+        4,
+        15,
+        20,
+        50
+      ],
+      "target": 23,
+      "expected": [
+        4,
+        4,
+        15
+      ],
+      "actual": [
+        4,
+        4,
+        15
+      ],
+      "match": true
+    },
+    "test_change_with_lower_elbonia_coins": {
+      "coins": [
+        1,
+        5,
+        10,
+        21,
+        25
+      ],
+      "target": 63,
+      "expected": [
+        21,
+        21,
+        21
+      ],
+      "actual": [
+        21,
+        21,
+        21
+      ],
+      "match": true
+    },
+    "test_large_target_values": {
+      "coins": [
+        1,
+        2,
+        5,
+        10,
+        20,
+        50,
+        100
+      ],
+      "target": 999,
+      "expected": [
+        2,
+        2,
+        5,
+        20,
+        20,
+        50,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "actual": [
+        2,
+        2,
+        5,
+        20,
+        20,
+        50,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "match": true
+    },
+    "test_possible_change_without_unit_coins_available": {
+      "coins": [
+        2,
+        5,
+        10,
+        20,
+        50
+      ],
+      "target": 21,
+      "expected": [
+        2,
+        2,
+        2,
+        5,
+        10
+      ],
+      "actual": [
+        2,
+        2,
+        2,
+        5,
+        10
+      ],
+      "match": true
+    },
+    "test_another_possible_change_without_unit_coins_available": {
+      "coins": [
+        4,
+        5
+      ],
+      "target": 27,
+      "expected": [
+        4,
+        4,
+        4,
+        5,
+        5,
+        5
+      ],
+      "actual": [
+        4,
+        4,
+        4,
+        5,
+        5,
+        5
+      ],
+      "match": true
+    },
+    "test_a_greedy_approach_is_not_optimal": {
+      "coins": [
+        1,
+        10,
+        11
+      ],
+      "target": 20,
+      "expected": [
+        10,
+        10
+      ],
+      "actual": [
+        10,
+        10
+      ],
+      "match": true
+    },
+    "test_no_coins_make_0_change": {
+      "coins": [
+        1,
+        5,
+        10,
+        21,
+        25
+      ],
+      "target": 0,
+      "expected": [],
+      "actual": [],
+      "match": true
+    },
+    "test_error_testing_for_change_smaller_than_the_smallest_of_coins": {
+      "coins": [
+        5,
+        10
+      ],
+      "target": 3,
+      "expected": {
+        "error": "can't make target with given coins"
+      },
+      "actual": {
+        "error": "can't make target with given coins"
+      },
+      "match": true
+    },
+    "test_error_if_no_combination_can_add_up_to_target": {
+      "coins": [
+        5,
+        10
+      ],
+      "target": 94,
+      "expected": {
+        "error": "can't make target with given coins"
+      },
+      "actual": {
+        "error": "can't make target with given coins"
+      },
+      "match": true
+    },
+    "test_cannot_find_negative_change_values": {
+      "coins": [
+        1,
+        2,
+        5
+      ],
+      "target": -5,
+      "expected": {
+        "error": "target can't be negative"
+      },
+      "actual": {
+        "error": "target can't be negative"
+      },
+      "match": true
+    }
+  },
+  "checker_on_real_config": {
+    "returncode": 0,
+    "report": {
+      "exercise": "/Users/ashimalik/Desktop/s-and-ai-python/exercises/practice/change",
+      "config": "/Users/ashimalik/Desktop/s-and-ai-python/exercises/practice/change/.meta/config.json",
+      "files": [
+        {
+          "role": "solution",
+          "declared": "change.py",
+          "resolved": "change.py",
+          "ok": true,
+          "reasons": []
+        },
+        {
+          "role": "test",
+          "declared": "change_test.py",
+          "resolved": "change_test.py",
+          "ok": true,
+          "reasons": []
+        },
+        {
+          "role": "example",
+          "declared": ".meta/example.py",
+          "resolved": ".meta/example.py",
+          "ok": true,
+          "reasons": []
+        }
+      ],
+      "problems": [],
+      "ok": true
+    },
+    "stderr_tail": []
+  },
+  "checker_fixtures": {
+    "missing_reference": {
+      "change": "deleted .meta/example.py in the copy",
+      "intended_problems": [
+        [
+          "example",
+          "missing-file"
+        ]
+      ],
+      "found_problems": [
+        [
+          "example",
+          "missing-file"
+        ]
+      ],
+      "returncode": 1
+    },
+    "missing_test": {
+      "change": "deleted change_test.py in the copy",
+      "intended_problems": [
+        [
+          "test",
+          "missing-file"
+        ]
+      ],
+      "found_problems": [
+        [
+          "test",
+          "missing-file"
+        ]
+      ],
+      "returncode": 1
+    },
+    "outside_exercise": {
+      "change": "files.solution set to [\"../elsewhere/change.py\"] (the file exists)",
+      "intended_problems": [
+        [
+          "solution",
+          "outside-exercise"
+        ],
+        [
+          "solution",
+          "parent-traversal"
+        ]
+      ],
+      "found_problems": [
+        [
+          "solution",
+          "outside-exercise"
+        ],
+        [
+          "solution",
+          "parent-traversal"
+        ]
+      ],
+      "returncode": 1
+    },
+    "symlink_escape (extra)": {
+      "change": "files.editor = [\"helper.py\"], a symlink to a file outside the exercise",
+      "intended_problems": [
+        [
+          "editor",
+          "outside-exercise"
+        ]
+      ],
+      "found_problems": [
+        [
+          "editor",
+          "outside-exercise"
+        ]
+      ],
+      "returncode": 1
+    }
+  },
+  "pytest_runs": {
+    "reference": {
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--junitxml=<scratch>/junit.xml",
+        "change_test.py"
+      ],
+      "returncode": 0,
+      "summary": "13 passed in 0.01s",
+      "executed": 13,
+      "cases": {
+        "test_a_greedy_approach_is_not_optimal": "passed",
+        "test_another_possible_change_without_unit_coins_available": "passed",
+        "test_cannot_find_negative_change_values": "passed",
+        "test_change_for_1_cent": "passed",
+        "test_change_with_lilliputian_coins": "passed",
+        "test_change_with_lower_elbonia_coins": "passed",
+        "test_error_if_no_combination_can_add_up_to_target": "passed",
+        "test_error_testing_for_change_smaller_than_the_smallest_of_coins": "passed",
+        "test_large_target_values": "passed",
+        "test_multiple_coin_change": "passed",
+        "test_no_coins_make_0_change": "passed",
+        "test_possible_change_without_unit_coins_available": "passed",
+        "test_single_coin_change": "passed"
+      },
+      "stderr_tail": []
+    },
+    "learner_stub": {
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--junitxml=<scratch>/junit.xml",
+        "change_test.py"
+      ],
+      "returncode": 1,
+      "summary": "13 failed in 0.02s",
+      "executed": 13,
+      "cases": {
+        "test_a_greedy_approach_is_not_optimal": "failed",
+        "test_another_possible_change_without_unit_coins_available": "failed",
+        "test_cannot_find_negative_change_values": "failed",
+        "test_change_for_1_cent": "failed",
+        "test_change_with_lilliputian_coins": "failed",
+        "test_change_with_lower_elbonia_coins": "failed",
+        "test_error_if_no_combination_can_add_up_to_target": "failed",
+        "test_error_testing_for_change_smaller_than_the_smallest_of_coins": "failed",
+        "test_large_target_values": "failed",
+        "test_multiple_coin_change": "failed",
+        "test_no_coins_make_0_change": "failed",
+        "test_possible_change_without_unit_coins_available": "failed",
+        "test_single_coin_change": "failed"
+      },
+      "stderr_tail": []
+    },
+    "mutant_off_by_one": {
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--junitxml=<scratch>/junit.xml",
+        "change_test.py"
+      ],
+      "returncode": 1,
+      "summary": "9 failed, 4 passed in 0.03s",
+      "executed": 13,
+      "cases": {
+        "test_a_greedy_approach_is_not_optimal": "failed",
+        "test_another_possible_change_without_unit_coins_available": "failed",
+        "test_cannot_find_negative_change_values": "passed",
+        "test_change_for_1_cent": "failed",
+        "test_change_with_lilliputian_coins": "failed",
+        "test_change_with_lower_elbonia_coins": "failed",
+        "test_error_if_no_combination_can_add_up_to_target": "passed",
+        "test_error_testing_for_change_smaller_than_the_smallest_of_coins": "passed",
+        "test_large_target_values": "failed",
+        "test_multiple_coin_change": "failed",
+        "test_no_coins_make_0_change": "passed",
+        "test_possible_change_without_unit_coins_available": "failed",
+        "test_single_coin_change": "failed"
+      },
+      "stderr_tail": []
+    },
+    "zero_test_run": {
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--junitxml=<scratch>/junit.xml",
+        "-k",
+        "no_such_case",
+        "change_test.py"
+      ],
+      "returncode": 5,
+      "summary": "13 deselected in 0.00s",
+      "executed": 0,
+      "cases": {},
+      "stderr_tail": []
+    }
+  },
+  "track_runner": {
+    "command": "python3 bin/test_exercises.py change",
+    "returncode": 0,
+    "summary": "13 passed in 0.01s"
+  },
+  "maintenance_doc": {
+    "rows": {
+      "exercises/practice/change/change.py": "| `exercises/practice/change/change.py` | **Learner stub.** Students start from it, and it must stay unsolved: `find_fewest_coins(coins, target)` with only `pass`. Declared as `files.solution`. | **Hand-written.** Change it only when the function signature changes. |",
+      "exercises/practice/change/change_test.py": "| `exercises/practice/change/change_test.py` | **Test suite** that the runner executes. Declared as `files.test`. | **Generated** by `bin/generate_tests.py` from the problem-specifications `canonical-data.json`, filtered by `.meta/tests.toml` and rendered with `.meta/template.j2`. Do not edit it by hand. CI regenerates it with `bin/generate_tests.py --check` and fails if it differs. |",
+      "exercises/practice/change/.meta/example.py": "| `exercises/practice/change/.meta/example.py` | **Reference solution.** It proves the tests can pass and is never shown to students as a starting point. Declared as `files.example`. | **Hand-written.** |",
+      "exercises/practice/change/.meta/config.json": "| `exercises/practice/change/.meta/config.json` | **Metadata**: authors, contributors, blurb, source, and the `files` object that tells tools which file plays which role. | **Hand-written**, except `blurb`, `source` and `source_url`, which `configlet sync --metadata` can update. |",
+      "exercises/practice/change/.meta/tests.toml": "| `exercises/practice/change/.meta/tests.toml` | **Which canonical cases are enabled.** Each UUID is a case from problem-specifications. An `include = false` key turns that case off. | **Synced** by `configlet sync --tests`. Only the `include` choices are made by hand. |",
+      "exercises/practice/change/.meta/template.j2": "| `exercises/practice/change/.meta/template.j2` | **Jinja template** for `change_test.py`. It turns error cases into `assertRaises(ValueError)` plus a message check. | **Hand-written.** Edit this, not the generated test file. |",
+      "exercises/practice/change/.docs/instructions.md": "| `exercises/practice/change/.docs/instructions.md` | **Problem statement** shown to students. | **Synced** from problem-specifications by `configlet sync --docs`. Do not edit here. |",
+      "exercises/practice/change/.docs/introduction.md": "| `exercises/practice/change/.docs/introduction.md` | **Story introduction** shown before the instructions. | **Synced** from problem-specifications by `configlet sync --docs`. Do not edit here. |",
+      "exercises/practice/change/.docs/instructions.append.md": "| `exercises/practice/change/.docs/instructions.append.md` | **Python-specific addition**: the `ValueError` messages the tests expect. | **Hand-written** by the Python track. |"
+    },
+    "real_files": [
+      "exercises/practice/change/.docs/instructions.append.md",
+      "exercises/practice/change/.docs/instructions.md",
+      "exercises/practice/change/.docs/introduction.md",
+      "exercises/practice/change/.meta/config.json",
+      "exercises/practice/change/.meta/example.py",
+      "exercises/practice/change/.meta/template.j2",
+      "exercises/practice/change/.meta/tests.toml",
+      "exercises/practice/change/change.py",
+      "exercises/practice/change/change_test.py"
+    ],
+    "checks": {
+      "names_real_stub_path": true,
+      "names_real_test_path": true,
+      "names_real_reference_path": true,
+      "every_exercise_file_is_mapped": true,
+      "every_mapped_path_exists": true,
+      "test_file_marked_generated": true,
+      "stub_and_reference_marked_hand_written": true,
+      "synced_docs_marked_synced": true,
+      "explains_runner_lookup": true,
+      "has_validation_command": true
+    }
+  }
+}
