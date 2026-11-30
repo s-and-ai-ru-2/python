@@ -1,0 +1,333 @@
+{
+  "task": "R36-T057",
+  "exercise": "exercises/practice/run-length-encoding",
+  "generated_at": "2026-11-30T14:00:41+00:00",
+  "status": "pass",
+  "tool_versions": {
+    "python": "3.9.6",
+    "implementation": "CPython",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "pytest": "pytest 8.4.2",
+    "pytest_subtests": "not installed (not needed: run_length_encoding_test.py uses no subtests)",
+    "git_head": "479f11b44b02337b0413e805b948491c2179615a"
+  },
+  "paths_from_config_json": {
+    "solution": "run_length_encoding.py",
+    "test": "run_length_encoding_test.py",
+    "example": ".meta/example.py"
+  },
+  "enabled_cases": {
+    "count_from_tests_toml": 13,
+    "test_functions": [
+      "test_decode_empty_string",
+      "test_decode_lowercase_string",
+      "test_decode_multiple_whitespace_mixed_in_string",
+      "test_decode_single_characters_only",
+      "test_decode_single_characters_with_repeated_characters",
+      "test_decode_string_with_no_single_characters",
+      "test_encode_empty_string",
+      "test_encode_followed_by_decode_gives_original_string",
+      "test_encode_lowercase_characters",
+      "test_encode_multiple_whitespace_mixed_in_string",
+      "test_encode_single_characters_mixed_with_repeated_characters",
+      "test_encode_single_characters_only_are_encoded_without_count",
+      "test_encode_string_with_no_single_characters"
+    ]
+  },
+  "working_tree": {
+    "exercise_sha256_before": "b1b7347fe884f9b983a2c89ba9f7bf401912de2aa851e62ee55604cc6d9c5462",
+    "exercise_sha256_after": "b1b7347fe884f9b983a2c89ba9f7bf401912de2aa851e62ee55604cc6d9c5462"
+  },
+  "negative_controls_rejected_with": {
+    "assertion_failure (mutant matches one digit: \\d instead of \\d+)": "mutant: pytest exited with 1 (1 failed, 12 passed in 0.01s)",
+    "zero_test_run (pytest -k no_such_case)": "zero-test run: pytest exited with 5 (13 deselected in 0.00s)",
+    "zero_tests_with_exit_0 (synthetic)": "synthetic zero: zero tests were executed",
+    "non_zero_exit_with_all_passed (synthetic)": "synthetic exit: pytest exited with 1 (13 passed)"
+  },
+  "expected_vs_actual": {
+    "test_encode_empty_string": {
+      "call": [
+        "encode",
+        ""
+      ],
+      "expected": "",
+      "actual": "",
+      "match": true
+    },
+    "test_encode_single_characters_only_are_encoded_without_count": {
+      "call": [
+        "encode",
+        "XYZ"
+      ],
+      "expected": "XYZ",
+      "actual": "XYZ",
+      "match": true
+    },
+    "test_encode_string_with_no_single_characters": {
+      "call": [
+        "encode",
+        "AABBBCCCC"
+      ],
+      "expected": "2A3B4C",
+      "actual": "2A3B4C",
+      "match": true
+    },
+    "test_encode_single_characters_mixed_with_repeated_characters": {
+      "call": [
+        "encode",
+        "WWWWWWWWWWWWBWWWWWWWWWWWWBBBWWWWWWWWWWWWWWWWWWWWWWWWB"
+      ],
+      "expected": "12WB12W3B24WB",
+      "actual": "12WB12W3B24WB",
+      "match": true
+    },
+    "test_encode_multiple_whitespace_mixed_in_string": {
+      "call": [
+        "encode",
+        "  hsqq qww  "
+      ],
+      "expected": "2 hs2q q2w2 ",
+      "actual": "2 hs2q q2w2 ",
+      "match": true
+    },
+    "test_encode_lowercase_characters": {
+      "call": [
+        "encode",
+        "aabbbcccc"
+      ],
+      "expected": "2a3b4c",
+      "actual": "2a3b4c",
+      "match": true
+    },
+    "test_decode_empty_string": {
+      "call": [
+        "decode",
+        ""
+      ],
+      "expected": "",
+      "actual": "",
+      "match": true
+    },
+    "test_decode_single_characters_only": {
+      "call": [
+        "decode",
+        "XYZ"
+      ],
+      "expected": "XYZ",
+      "actual": "XYZ",
+      "match": true
+    },
+    "test_decode_string_with_no_single_characters": {
+      "call": [
+        "decode",
+        "2A3B4C"
+      ],
+      "expected": "AABBBCCCC",
+      "actual": "AABBBCCCC",
+      "match": true
+    },
+    "test_decode_single_characters_with_repeated_characters": {
+      "call": [
+        "decode",
+        "12WB12W3B24WB"
+      ],
+      "expected": "WWWWWWWWWWWWBWWWWWWWWWWWWBBBWWWWWWWWWWWWWWWWWWWWWWWWB",
+      "actual": "WWWWWWWWWWWWBWWWWWWWWWWWWBBBWWWWWWWWWWWWWWWWWWWWWWWWB",
+      "match": true
+    },
+    "test_decode_multiple_whitespace_mixed_in_string": {
+      "call": [
+        "decode",
+        "2 hs2q q2w2 "
+      ],
+      "expected": "  hsqq qww  ",
+      "actual": "  hsqq qww  ",
+      "match": true
+    },
+    "test_decode_lowercase_string": {
+      "call": [
+        "decode",
+        "2a3b4c"
+      ],
+      "expected": "aabbbcccc",
+      "actual": "aabbbcccc",
+      "match": true
+    },
+    "test_encode_followed_by_decode_gives_original_string": {
+      "call": [
+        "decode",
+        [
+          "encode",
+          "zzz ZZ  zZ"
+        ]
+      ],
+      "expected": "zzz ZZ  zZ",
+      "actual": "zzz ZZ  zZ",
+      "match": true
+    }
+  },
+  "decode_examination": {
+    "decode_source": "def decode(string):\n    return sub('(\\\\d+)(\\\\D)', lambda main: main.group(2) * int(main.group(1)), string)",
+    "iteration": {
+      "used": true,
+      "how": "re.sub walks the string left to right over non-overlapping matches and calls the replacement once per match",
+      "re_sub_pattern": "(\\d+)(\\D)",
+      "replacement_is_a": "Lambda",
+      "explicit_loops_in_decode": []
+    },
+    "mutation_versus_copying": {
+      "mutating_statements_in_decode": [],
+      "note": "str is immutable; re.sub returns a new string and the argument is left as it was"
+    },
+    "exception_contract": {
+      "raise_or_try_in_decode": [],
+      "note": "decode neither raises nor catches; text outside the pattern is copied unchanged"
+    },
+    "selected": "iteration (re.sub with a function replacement)"
+  },
+  "exercise_pitfall": {
+    "input": "12W",
+    "reference_whole_count": "WWWWWWWWWWWW",
+    "one_digit_mutant": "1WW"
+  },
+  "micro_example": {
+    "code": "import re\n\n\ndef bracket(match):\n    return \"<\" + match.group() + \">\"\n\n\nprint(re.sub(r\"\\d+\", bracket, \"a1b22c\"))\nprint(re.sub(r\"\\d\", bracket, \"a1b22c\"))\n",
+    "published_output": [
+      "a<1>b<22>c",
+      "a<1>b<2><2>c"
+    ],
+    "expected_output": [
+      "a<1>b<22>c",
+      "a<1>b<2><2>c"
+    ],
+    "actual": {
+      "returncode": 0,
+      "stdout_lines": [
+        "a<1>b<22>c",
+        "a<1>b<2><2>c"
+      ],
+      "stderr_tail": []
+    }
+  },
+  "hint_checks": {
+    "names_re_sub": true,
+    "links_language_reference": true,
+    "mentions_greedy_plus": true,
+    "states_exercise_pitfall": true,
+    "micro_example_does_not_solve_exercise": true
+  },
+  "pytest_runs": {
+    "reference": {
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--junitxml=<scratch>/junit.xml",
+        "run_length_encoding_test.py"
+      ],
+      "returncode": 0,
+      "summary": "13 passed in 0.01s",
+      "executed": 13,
+      "cases": {
+        "test_decode_empty_string": "passed",
+        "test_decode_lowercase_string": "passed",
+        "test_decode_multiple_whitespace_mixed_in_string": "passed",
+        "test_decode_single_characters_only": "passed",
+        "test_decode_single_characters_with_repeated_characters": "passed",
+        "test_decode_string_with_no_single_characters": "passed",
+        "test_encode_empty_string": "passed",
+        "test_encode_followed_by_decode_gives_original_string": "passed",
+        "test_encode_lowercase_characters": "passed",
+        "test_encode_multiple_whitespace_mixed_in_string": "passed",
+        "test_encode_single_characters_mixed_with_repeated_characters": "passed",
+        "test_encode_single_characters_only_are_encoded_without_count": "passed",
+        "test_encode_string_with_no_single_characters": "passed"
+      },
+      "stderr_tail": []
+    },
+    "learner_stub": {
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--junitxml=<scratch>/junit.xml",
+        "run_length_encoding_test.py"
+      ],
+      "returncode": 1,
+      "summary": "13 failed in 0.02s",
+      "executed": 13,
+      "cases": {
+        "test_decode_empty_string": "failed",
+        "test_decode_lowercase_string": "failed",
+        "test_decode_multiple_whitespace_mixed_in_string": "failed",
+        "test_decode_single_characters_only": "failed",
+        "test_decode_single_characters_with_repeated_characters": "failed",
+        "test_decode_string_with_no_single_characters": "failed",
+        "test_encode_empty_string": "failed",
+        "test_encode_followed_by_decode_gives_original_string": "failed",
+        "test_encode_lowercase_characters": "failed",
+        "test_encode_multiple_whitespace_mixed_in_string": "failed",
+        "test_encode_single_characters_mixed_with_repeated_characters": "failed",
+        "test_encode_single_characters_only_are_encoded_without_count": "failed",
+        "test_encode_string_with_no_single_characters": "failed"
+      },
+      "stderr_tail": []
+    },
+    "mutant_one_digit": {
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--junitxml=<scratch>/junit.xml",
+        "run_length_encoding_test.py"
+      ],
+      "returncode": 1,
+      "summary": "1 failed, 12 passed in 0.01s",
+      "executed": 13,
+      "cases": {
+        "test_decode_empty_string": "passed",
+        "test_decode_lowercase_string": "passed",
+        "test_decode_multiple_whitespace_mixed_in_string": "passed",
+        "test_decode_single_characters_only": "passed",
+        "test_decode_single_characters_with_repeated_characters": "failed",
+        "test_decode_string_with_no_single_characters": "passed",
+        "test_encode_empty_string": "passed",
+        "test_encode_followed_by_decode_gives_original_string": "passed",
+        "test_encode_lowercase_characters": "passed",
+        "test_encode_multiple_whitespace_mixed_in_string": "passed",
+        "test_encode_single_characters_mixed_with_repeated_characters": "passed",
+        "test_encode_single_characters_only_are_encoded_without_count": "passed",
+        "test_encode_string_with_no_single_characters": "passed"
+      },
+      "stderr_tail": []
+    },
+    "zero_test_run": {
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--junitxml=<scratch>/junit.xml",
+        "-k",
+        "no_such_case",
+        "run_length_encoding_test.py"
+      ],
+      "returncode": 5,
+      "summary": "13 deselected in 0.00s",
+      "executed": 0,
+      "cases": {},
+      "stderr_tail": []
+    }
+  }
+}
