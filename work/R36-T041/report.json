@@ -1,0 +1,249 @@
+{
+  "task_id": "R36-T041",
+  "exercise": "exercises/practice/resistor-color-expert",
+  "config_paths": {
+    "solution": "resistor_color_expert.py",
+    "test": "resistor_color_expert_test.py",
+    "example": ".meta/example.py"
+  },
+  "canonical_counts": {
+    "baseline_ref": "main",
+    "before": {
+      "total": 10,
+      "included": 10,
+      "excluded": 0
+    },
+    "after": {
+      "total": 10,
+      "included": 10,
+      "excluded": 0
+    }
+  },
+  "python_tests": {
+    "total_collected_and_passed": 12,
+    "canonical_mapped": 10,
+    "python_only_additions": [
+      "test_brown_black_brown_yellow_and_violet",
+      "test_brown_black_red_and_red"
+    ]
+  },
+  "target_uuid_rationales": {
+    "8c4f9fb6-d477-4250-bc57-b325d2be226f": {
+      "test_function": "test_orange_orange_black_and_red",
+      "description": "Orange, orange, black, and red",
+      "comment": "Included (test_orange_orange_black_and_red): verifies 4-band base decoding with 10**0 multiplier (<1000 -> 'ohms'); color_code uses '/' true division (33.0) and value.is_integer() casts whole floats to int while COLORS_TOLERANCE['red'] is int 2, producing '33 ohms \u00b12%'."
+    },
+    "d1d4a769-9210-43cc-9a14-6af6ce4c0b00": {
+      "test_function": "test_blue_grey_brown_and_violet",
+      "description": "Blue, grey, brown, and violet",
+      "comment": "Included (test_blue_grey_brown_and_violet): verifies 4-band 10**1 multiplier staying below the 1000-ohm threshold ('ohms'); value.is_integer() casts 680.0 from '/' division to int 680 while COLORS_TOLERANCE['violet'] stays float 0.1, producing '680 ohms \u00b10.1%'."
+    },
+    "6af91bc3-8275-4c38-920a-185d30feb5f3": {
+      "test_function": "test_red_black_red_and_green",
+      "description": "Red, black, red, and green",
+      "comment": "Included (test_red_black_red_and_green): verifies 4-band scaling across 1000 into 'kiloohms' via 2000 / 1000 -> 2.0; value.is_integer() normalizes 2.0 to int 2 with plural 'kiloohms' and float tolerance 0.5, producing '2 kiloohms \u00b10.5%'."
+    }
+  },
+  "learner_stub_check": {
+    "path": "exercises/practice/resistor-color-expert/resistor_color_expert.py",
+    "sha256_before": "d2da8edd418649f296e0879a25682d62481cbc5faf456addb59db7bacb9b3ea9",
+    "sha256_after": "d2da8edd418649f296e0879a25682d62481cbc5faf456addb59db7bacb9b3ea9",
+    "unchanged": true
+  },
+  "pytest": {
+    "command": "/Users/gorish/Desktop/NST-GitHub/python/.venv/bin/python3 -m pytest -q",
+    "returncode": 0,
+    "passed": 12
+  },
+  "tool_versions": {
+    "script_python": "3.15.2",
+    "pytest_python": "Python 3.13.18",
+    "pytest": "pytest 8.4.2",
+    "git": "git version 2.50.1 (Apple Git-155)",
+    "configlet": "4.0.3"
+  },
+  "test_cases": [
+    {
+      "canonical_uuid": "8c4f9fb6-d477-4250-bc57-b325d2be226f",
+      "canonical_description": "Orange, orange, black, and red",
+      "source": "canonical",
+      "test_function": "test_orange_orange_black_and_red",
+      "input": [
+        "orange",
+        "orange",
+        "black",
+        "red"
+      ],
+      "expected": "33 ohms \u00b12%",
+      "actual": "33 ohms \u00b12%",
+      "passed": true
+    },
+    {
+      "canonical_uuid": "d1d4a769-9210-43cc-9a14-6af6ce4c0b00",
+      "canonical_description": "Blue, grey, brown, and violet",
+      "source": "canonical",
+      "test_function": "test_blue_grey_brown_and_violet",
+      "input": [
+        "blue",
+        "grey",
+        "brown",
+        "violet"
+      ],
+      "expected": "680 ohms \u00b10.1%",
+      "actual": "680 ohms \u00b10.1%",
+      "passed": true
+    },
+    {
+      "canonical_uuid": "6af91bc3-8275-4c38-920a-185d30feb5f3",
+      "canonical_description": "Red, black, red, and green",
+      "source": "canonical",
+      "test_function": "test_red_black_red_and_green",
+      "input": [
+        "red",
+        "black",
+        "red",
+        "green"
+      ],
+      "expected": "2 kiloohms \u00b10.5%",
+      "actual": "2 kiloohms \u00b10.5%",
+      "passed": true
+    },
+    {
+      "canonical_uuid": "9c4630bf-0dda-4212-baca-2f5111530b4d",
+      "canonical_description": "Green, brown, orange, and grey",
+      "source": "canonical",
+      "test_function": "test_green_brown_orange_and_grey",
+      "input": [
+        "green",
+        "brown",
+        "orange",
+        "grey"
+      ],
+      "expected": "51 kiloohms \u00b10.05%",
+      "actual": "51 kiloohms \u00b10.05%",
+      "passed": true
+    },
+    {
+      "canonical_uuid": "5880ddf1-0dc6-4bd0-b9de-5626117cd2c7",
+      "canonical_description": "One black band",
+      "source": "canonical",
+      "test_function": "test_one_black_band",
+      "input": [
+        "black"
+      ],
+      "expected": "0 ohms",
+      "actual": "0 ohms",
+      "passed": true
+    },
+    {
+      "canonical_uuid": "a5cfda34-3c02-4bda-b183-726791fb43b2",
+      "canonical_description": "Orange, orange, yellow, black, and brown",
+      "source": "canonical",
+      "test_function": "test_orange_orange_yellow_black_and_brown",
+      "input": [
+        "orange",
+        "orange",
+        "yellow",
+        "black",
+        "brown"
+      ],
+      "expected": "334 ohms \u00b11%",
+      "actual": "334 ohms \u00b11%",
+      "passed": true
+    },
+    {
+      "canonical_uuid": "4f0ad96c-cdab-4c84-95dd-7074e889e001",
+      "canonical_description": "Red, green, yellow, yellow, and brown",
+      "source": "canonical",
+      "test_function": "test_red_green_yellow_yellow_and_brown",
+      "input": [
+        "red",
+        "green",
+        "yellow",
+        "yellow",
+        "brown"
+      ],
+      "expected": "2.54 megaohms \u00b11%",
+      "actual": "2.54 megaohms \u00b11%",
+      "passed": true
+    },
+    {
+      "canonical_uuid": "48c66841-208c-46a7-8992-1e84a2eda9e2",
+      "canonical_description": "Blue, grey, white, brown, and brown",
+      "source": "canonical",
+      "test_function": "test_blue_grey_white_brown_and_brown",
+      "input": [
+        "blue",
+        "grey",
+        "white",
+        "brown",
+        "brown"
+      ],
+      "expected": "6.89 kiloohms \u00b11%",
+      "actual": "6.89 kiloohms \u00b11%",
+      "passed": true
+    },
+    {
+      "canonical_uuid": "4f3aeb0c-fd9d-4cbd-b204-554e61978f73",
+      "canonical_description": "Violet, orange, red, and grey",
+      "source": "canonical",
+      "test_function": "test_violet_orange_red_and_grey",
+      "input": [
+        "violet",
+        "orange",
+        "red",
+        "grey"
+      ],
+      "expected": "7.3 kiloohms \u00b10.05%",
+      "actual": "7.3 kiloohms \u00b10.05%",
+      "passed": true
+    },
+    {
+      "canonical_uuid": "1ae3a17f-8bc0-449c-9831-fddfd2d91c5d",
+      "canonical_description": "Brown, red, orange, green, and blue",
+      "source": "canonical",
+      "test_function": "test_brown_red_orange_green_and_blue",
+      "input": [
+        "brown",
+        "red",
+        "orange",
+        "green",
+        "blue"
+      ],
+      "expected": "12.3 megaohms \u00b10.25%",
+      "actual": "12.3 megaohms \u00b10.25%",
+      "passed": true
+    },
+    {
+      "canonical_uuid": null,
+      "canonical_description": null,
+      "source": "python-track-addition",
+      "test_function": "test_brown_black_brown_yellow_and_violet",
+      "input": [
+        "brown",
+        "black",
+        "brown",
+        "yellow",
+        "violet"
+      ],
+      "expected": "1.01 megaohms \u00b10.1%",
+      "actual": "1.01 megaohms \u00b10.1%",
+      "passed": true
+    },
+    {
+      "canonical_uuid": null,
+      "canonical_description": null,
+      "source": "python-track-addition",
+      "test_function": "test_brown_black_red_and_red",
+      "input": [
+        "brown",
+        "black",
+        "red",
+        "red"
+      ],
+      "expected": "1 kiloohms \u00b12%",
+      "actual": "1 kiloohms \u00b12%",
+      "passed": true
+    }
+  ]
+}

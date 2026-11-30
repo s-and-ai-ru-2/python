@@ -11,12 +11,15 @@
 
 [8c4f9fb6-d477-4250-bc57-b325d2be226f]
 description = "Orange, orange, black, and red"
+comment = "Included (test_orange_orange_black_and_red): verifies 4-band base decoding with 10**0 multiplier (<1000 -> 'ohms'); color_code uses '/' true division (33.0) and value.is_integer() casts whole floats to int while COLORS_TOLERANCE['red'] is int 2, producing '33 ohms ±2%'."
 
 [d1d4a769-9210-43cc-9a14-6af6ce4c0b00]
 description = "Blue, grey, brown, and violet"
+comment = "Included (test_blue_grey_brown_and_violet): verifies 4-band 10**1 multiplier staying below the 1000-ohm threshold ('ohms'); value.is_integer() casts 680.0 from '/' division to int 680 while COLORS_TOLERANCE['violet'] stays float 0.1, producing '680 ohms ±0.1%'."
 
 [6af91bc3-8275-4c38-920a-185d30feb5f3]
 description = "Red, black, red, and green"
+comment = "Included (test_red_black_red_and_green): verifies 4-band scaling across 1000 into 'kiloohms' via 2000 / 1000 -> 2.0; value.is_integer() normalizes 2.0 to int 2 with plural 'kiloohms' and float tolerance 0.5, producing '2 kiloohms ±0.5%'."
 
 [9c4630bf-0dda-4212-baca-2f5111530b4d]
 description = "Green, brown, orange, and grey"
