@@ -1,0 +1,409 @@
+{
+  "task": "R36-T056",
+  "exercise": "exercises/practice/proverb",
+  "generated_at": "2026-11-30T13:34:05+00:00",
+  "status": "pass",
+  "tool_versions": {
+    "python": "3.9.6",
+    "implementation": "CPython",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "pytest": "pytest 8.4.2",
+    "pytest_subtests": "not installed (not needed: proverb_test.py uses no subtests)",
+    "git_head": "479f11b44b02337b0413e805b948491c2179615a"
+  },
+  "paths_from_config_json": {
+    "solution": "proverb.py",
+    "test": "proverb_test.py",
+    "example": ".meta/example.py"
+  },
+  "enabled_cases": [
+    "test_zero_pieces",
+    "test_one_piece",
+    "test_two_pieces",
+    "test_three_pieces",
+    "test_full_proverb",
+    "test_four_pieces_modernized",
+    "test_an_optional_qualifier_can_be_added",
+    "test_an_optional_qualifier_in_the_final_consequences"
+  ],
+  "working_tree": {
+    "exercise_sha256_before": "60dfcfa8ec8bcb2b32997a807dbde1c4589e291179fb5e2d94a3b3fbf9047c8e",
+    "exercise_sha256_after": "60dfcfa8ec8bcb2b32997a807dbde1c4589e291179fb5e2d94a3b3fbf9047c8e"
+  },
+  "negative_controls_rejected_with": {
+    "assertion_failure (mutant says 'were lost')": "mutant: pytest exited with 1 (5 failed, 3 passed in 0.02s)",
+    "zero_test_run (pytest -k no_such_case)": "zero-test run: pytest exited with 5 (8 deselected in 0.00s)",
+    "zero_tests_with_exit_0 (synthetic)": "synthetic zero: zero tests were executed",
+    "non_zero_exit_with_all_passed (synthetic)": "synthetic exit: pytest exited with 1 (8 passed)"
+  },
+  "expected_vs_actual": {
+    "test_zero_pieces": {
+      "input": [],
+      "qualifier": null,
+      "expected": [],
+      "reference_actual": [],
+      "alternative_actual": [],
+      "match": true
+    },
+    "test_one_piece": {
+      "input": [
+        "nail"
+      ],
+      "qualifier": null,
+      "expected": [
+        "And all for the want of a nail."
+      ],
+      "reference_actual": [
+        "And all for the want of a nail."
+      ],
+      "alternative_actual": [
+        "And all for the want of a nail."
+      ],
+      "match": true
+    },
+    "test_two_pieces": {
+      "input": [
+        "nail",
+        "shoe"
+      ],
+      "qualifier": null,
+      "expected": [
+        "For want of a nail the shoe was lost.",
+        "And all for the want of a nail."
+      ],
+      "reference_actual": [
+        "For want of a nail the shoe was lost.",
+        "And all for the want of a nail."
+      ],
+      "alternative_actual": [
+        "For want of a nail the shoe was lost.",
+        "And all for the want of a nail."
+      ],
+      "match": true
+    },
+    "test_three_pieces": {
+      "input": [
+        "nail",
+        "shoe",
+        "horse"
+      ],
+      "qualifier": null,
+      "expected": [
+        "For want of a nail the shoe was lost.",
+        "For want of a shoe the horse was lost.",
+        "And all for the want of a nail."
+      ],
+      "reference_actual": [
+        "For want of a nail the shoe was lost.",
+        "For want of a shoe the horse was lost.",
+        "And all for the want of a nail."
+      ],
+      "alternative_actual": [
+        "For want of a nail the shoe was lost.",
+        "For want of a shoe the horse was lost.",
+        "And all for the want of a nail."
+      ],
+      "match": true
+    },
+    "test_full_proverb": {
+      "input": [
+        "nail",
+        "shoe",
+        "horse",
+        "rider",
+        "message",
+        "battle",
+        "kingdom"
+      ],
+      "qualifier": null,
+      "expected": [
+        "For want of a nail the shoe was lost.",
+        "For want of a shoe the horse was lost.",
+        "For want of a horse the rider was lost.",
+        "For want of a rider the message was lost.",
+        "For want of a message the battle was lost.",
+        "For want of a battle the kingdom was lost.",
+        "And all for the want of a nail."
+      ],
+      "reference_actual": [
+        "For want of a nail the shoe was lost.",
+        "For want of a shoe the horse was lost.",
+        "For want of a horse the rider was lost.",
+        "For want of a rider the message was lost.",
+        "For want of a message the battle was lost.",
+        "For want of a battle the kingdom was lost.",
+        "And all for the want of a nail."
+      ],
+      "alternative_actual": [
+        "For want of a nail the shoe was lost.",
+        "For want of a shoe the horse was lost.",
+        "For want of a horse the rider was lost.",
+        "For want of a rider the message was lost.",
+        "For want of a message the battle was lost.",
+        "For want of a battle the kingdom was lost.",
+        "And all for the want of a nail."
+      ],
+      "match": true
+    },
+    "test_four_pieces_modernized": {
+      "input": [
+        "pin",
+        "gun",
+        "soldier",
+        "battle"
+      ],
+      "qualifier": null,
+      "expected": [
+        "For want of a pin the gun was lost.",
+        "For want of a gun the soldier was lost.",
+        "For want of a soldier the battle was lost.",
+        "And all for the want of a pin."
+      ],
+      "reference_actual": [
+        "For want of a pin the gun was lost.",
+        "For want of a gun the soldier was lost.",
+        "For want of a soldier the battle was lost.",
+        "And all for the want of a pin."
+      ],
+      "alternative_actual": [
+        "For want of a pin the gun was lost.",
+        "For want of a gun the soldier was lost.",
+        "For want of a soldier the battle was lost.",
+        "And all for the want of a pin."
+      ],
+      "match": true
+    },
+    "test_an_optional_qualifier_can_be_added": {
+      "input": [
+        "nail"
+      ],
+      "qualifier": "horseshoe",
+      "expected": [
+        "And all for the want of a horseshoe nail."
+      ],
+      "reference_actual": [
+        "And all for the want of a horseshoe nail."
+      ],
+      "alternative_actual": [
+        "And all for the want of a horseshoe nail."
+      ],
+      "match": true
+    },
+    "test_an_optional_qualifier_in_the_final_consequences": {
+      "input": [
+        "nail",
+        "shoe",
+        "horse",
+        "rider",
+        "message",
+        "battle",
+        "kingdom"
+      ],
+      "qualifier": "horseshoe",
+      "expected": [
+        "For want of a nail the shoe was lost.",
+        "For want of a shoe the horse was lost.",
+        "For want of a horse the rider was lost.",
+        "For want of a rider the message was lost.",
+        "For want of a message the battle was lost.",
+        "For want of a battle the kingdom was lost.",
+        "And all for the want of a horseshoe nail."
+      ],
+      "reference_actual": [
+        "For want of a nail the shoe was lost.",
+        "For want of a shoe the horse was lost.",
+        "For want of a horse the rider was lost.",
+        "For want of a rider the message was lost.",
+        "For want of a message the battle was lost.",
+        "For want of a battle the kingdom was lost.",
+        "And all for the want of a horseshoe nail."
+      ],
+      "alternative_actual": [
+        "For want of a nail the shoe was lost.",
+        "For want of a shoe the horse was lost.",
+        "For want of a horse the rider was lost.",
+        "For want of a rider the message was lost.",
+        "For want of a message the battle was lost.",
+        "For want of a battle the kingdom was lost.",
+        "And all for the want of a horseshoe nail."
+      ],
+      "match": true
+    }
+  },
+  "approach_fingerprints": {
+    "reference": {
+      "pairs_with_zip": true,
+      "slices_a_shifted_copy": true,
+      "list_comprehension": true,
+      "explicit_for_loop": false,
+      "single_iterator_with_next": false,
+      "indexing_by_position": true
+    },
+    "alternative": {
+      "pairs_with_zip": false,
+      "slices_a_shifted_copy": false,
+      "list_comprehension": false,
+      "explicit_for_loop": true,
+      "single_iterator_with_next": true,
+      "indexing_by_position": false
+    }
+  },
+  "hint_checks": {
+    "has_approach_section": true,
+    "worked_example_uses_exercise_inputs": true,
+    "worked_example_shows_a_line": true,
+    "covers_zero_one_two_inputs": true,
+    "states_a_trade_off": true,
+    "no_solution_listing": true
+  },
+  "measurement": {
+    "note": "Informational, not asserted. The reference is measured with its debug print(rhyme_items) removed so only the techniques are compared.",
+    "results": {
+      "7": {
+        "reference": {
+          "peak_bytes": 952,
+          "microseconds_per_call": 0.586
+        },
+        "alternative": {
+          "peak_bytes": 793,
+          "microseconds_per_call": 0.495
+        }
+      },
+      "10000": {
+        "reference": {
+          "peak_bytes": 1343225,
+          "microseconds_per_call": 504.366
+        },
+        "alternative": {
+          "peak_bytes": 1263034,
+          "microseconds_per_call": 565.766
+        }
+      }
+    }
+  },
+  "pytest_runs": {
+    "reference": {
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--junitxml=<scratch>/junit.xml",
+        "proverb_test.py"
+      ],
+      "returncode": 0,
+      "summary": "8 passed in 0.01s",
+      "executed": 8,
+      "cases": {
+        "test_an_optional_qualifier_can_be_added": "passed",
+        "test_an_optional_qualifier_in_the_final_consequences": "passed",
+        "test_four_pieces_modernized": "passed",
+        "test_full_proverb": "passed",
+        "test_one_piece": "passed",
+        "test_three_pieces": "passed",
+        "test_two_pieces": "passed",
+        "test_zero_pieces": "passed"
+      },
+      "stderr_tail": []
+    },
+    "alternative": {
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--junitxml=<scratch>/junit.xml",
+        "proverb_test.py"
+      ],
+      "returncode": 0,
+      "summary": "8 passed in 0.01s",
+      "executed": 8,
+      "cases": {
+        "test_an_optional_qualifier_can_be_added": "passed",
+        "test_an_optional_qualifier_in_the_final_consequences": "passed",
+        "test_four_pieces_modernized": "passed",
+        "test_full_proverb": "passed",
+        "test_one_piece": "passed",
+        "test_three_pieces": "passed",
+        "test_two_pieces": "passed",
+        "test_zero_pieces": "passed"
+      },
+      "stderr_tail": []
+    },
+    "learner_stub": {
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--junitxml=<scratch>/junit.xml",
+        "proverb_test.py"
+      ],
+      "returncode": 1,
+      "summary": "8 failed in 0.02s",
+      "executed": 8,
+      "cases": {
+        "test_an_optional_qualifier_can_be_added": "failed",
+        "test_an_optional_qualifier_in_the_final_consequences": "failed",
+        "test_four_pieces_modernized": "failed",
+        "test_full_proverb": "failed",
+        "test_one_piece": "failed",
+        "test_three_pieces": "failed",
+        "test_two_pieces": "failed",
+        "test_zero_pieces": "failed"
+      },
+      "stderr_tail": []
+    },
+    "mutant_wrong_wording": {
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--junitxml=<scratch>/junit.xml",
+        "proverb_test.py"
+      ],
+      "returncode": 1,
+      "summary": "5 failed, 3 passed in 0.02s",
+      "executed": 8,
+      "cases": {
+        "test_an_optional_qualifier_can_be_added": "passed",
+        "test_an_optional_qualifier_in_the_final_consequences": "failed",
+        "test_four_pieces_modernized": "failed",
+        "test_full_proverb": "failed",
+        "test_one_piece": "passed",
+        "test_three_pieces": "failed",
+        "test_two_pieces": "failed",
+        "test_zero_pieces": "passed"
+      },
+      "stderr_tail": []
+    },
+    "zero_test_run": {
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--junitxml=<scratch>/junit.xml",
+        "-k",
+        "no_such_case",
+        "proverb_test.py"
+      ],
+      "returncode": 5,
+      "summary": "8 deselected in 0.00s",
+      "executed": 0,
+      "cases": {},
+      "stderr_tail": []
+    }
+  }
+}
