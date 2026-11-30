@@ -1,0 +1,471 @@
+{
+  "task": "R36-T059",
+  "exercise": "exercises/practice/say",
+  "generated_at": "2026-11-30T14:17:16+00:00",
+  "status": "pass",
+  "tool_versions": {
+    "python": "3.9.6",
+    "implementation": "CPython",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "pytest": "pytest 8.4.2",
+    "pytest_subtests": "not installed (not needed: say_test.py uses no subtests)",
+    "git_head": "479f11b44b02337b0413e805b948491c2179615a"
+  },
+  "paths_from_config_json": {
+    "solution": "say.py",
+    "test": "say_test.py",
+    "example": ".meta/example.py"
+  },
+  "enabled_cases": {
+    "count_from_tests_toml_and_additional_tests": 20,
+    "test_functions": [
+      "test_a_big_number",
+      "test_fourteen",
+      "test_nine_hundred_ninety_nine",
+      "test_ninety_nine",
+      "test_numbers_above_999_999_999_999_are_out_of_range",
+      "test_numbers_below_zero_are_out_of_range",
+      "test_one",
+      "test_one_billion",
+      "test_one_hundred",
+      "test_one_hundred_seventy",
+      "test_one_hundred_twenty_three",
+      "test_one_million",
+      "test_one_million_two_thousand_three_hundred_forty_five",
+      "test_one_thousand",
+      "test_one_thousand_two_hundred_thirty_four",
+      "test_thirty",
+      "test_twenty",
+      "test_twenty_two",
+      "test_two_hundred",
+      "test_zero"
+    ]
+  },
+  "working_tree": {
+    "exercise_sha256_before": "d6536b74e7591d6988bcbdfff20b000b7e729d7efccd170bce99de801ab7189c",
+    "exercise_sha256_after": "d6536b74e7591d6988bcbdfff20b000b7e729d7efccd170bce99de801ab7189c"
+  },
+  "negative_controls_rejected_with": {
+    "assertion_failure (mutant says 'forteen')": "mutant: pytest exited with 1 (1 failed, 19 passed in 0.02s)",
+    "zero_test_run (pytest -k no_such_case)": "zero-test run: pytest exited with 5 (20 deselected in 0.00s)",
+    "zero_tests_with_exit_0 (synthetic)": "synthetic zero: zero tests were executed",
+    "non_zero_exit_with_all_passed (synthetic)": "synthetic exit: pytest exited with 1 (20 passed)"
+  },
+  "expected_vs_actual": {
+    "test_zero": {
+      "number": 0,
+      "expected": "zero",
+      "actual": "zero",
+      "match": true
+    },
+    "test_one": {
+      "number": 1,
+      "expected": "one",
+      "actual": "one",
+      "match": true
+    },
+    "test_fourteen": {
+      "number": 14,
+      "expected": "fourteen",
+      "actual": "fourteen",
+      "match": true
+    },
+    "test_twenty": {
+      "number": 20,
+      "expected": "twenty",
+      "actual": "twenty",
+      "match": true
+    },
+    "test_twenty_two": {
+      "number": 22,
+      "expected": "twenty-two",
+      "actual": "twenty-two",
+      "match": true
+    },
+    "test_thirty": {
+      "number": 30,
+      "expected": "thirty",
+      "actual": "thirty",
+      "match": true
+    },
+    "test_ninety_nine": {
+      "number": 99,
+      "expected": "ninety-nine",
+      "actual": "ninety-nine",
+      "match": true
+    },
+    "test_one_hundred": {
+      "number": 100,
+      "expected": "one hundred",
+      "actual": "one hundred",
+      "match": true
+    },
+    "test_one_hundred_twenty_three": {
+      "number": 123,
+      "expected": "one hundred twenty-three",
+      "actual": "one hundred twenty-three",
+      "match": true
+    },
+    "test_two_hundred": {
+      "number": 200,
+      "expected": "two hundred",
+      "actual": "two hundred",
+      "match": true
+    },
+    "test_nine_hundred_ninety_nine": {
+      "number": 999,
+      "expected": "nine hundred ninety-nine",
+      "actual": "nine hundred ninety-nine",
+      "match": true
+    },
+    "test_one_thousand": {
+      "number": 1000,
+      "expected": "one thousand",
+      "actual": "one thousand",
+      "match": true
+    },
+    "test_one_thousand_two_hundred_thirty_four": {
+      "number": 1234,
+      "expected": "one thousand two hundred thirty-four",
+      "actual": "one thousand two hundred thirty-four",
+      "match": true
+    },
+    "test_one_million": {
+      "number": 1000000,
+      "expected": "one million",
+      "actual": "one million",
+      "match": true
+    },
+    "test_one_million_two_thousand_three_hundred_forty_five": {
+      "number": 1002345,
+      "expected": "one million two thousand three hundred forty-five",
+      "actual": "one million two thousand three hundred forty-five",
+      "match": true
+    },
+    "test_one_billion": {
+      "number": 1000000000,
+      "expected": "one billion",
+      "actual": "one billion",
+      "match": true
+    },
+    "test_a_big_number": {
+      "number": 987654321123,
+      "expected": "nine hundred eighty-seven billion six hundred fifty-four million three hundred twenty-one thousand one hundred twenty-three",
+      "actual": "nine hundred eighty-seven billion six hundred fifty-four million three hundred twenty-one thousand one hundred twenty-three",
+      "match": true
+    },
+    "test_numbers_below_zero_are_out_of_range": {
+      "number": -1,
+      "expected": {
+        "error": "input out of range"
+      },
+      "actual": {
+        "error": "input out of range"
+      },
+      "match": true
+    },
+    "test_numbers_above_999_999_999_999_are_out_of_range": {
+      "number": 1000000000000,
+      "expected": {
+        "error": "input out of range"
+      },
+      "actual": {
+        "error": "input out of range"
+      },
+      "match": true
+    },
+    "test_one_hundred_seventy": {
+      "number": 170,
+      "expected": "one hundred seventy",
+      "actual": "one hundred seventy",
+      "match": true
+    }
+  },
+  "pytest_runs": {
+    "reference": {
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--junitxml=<scratch>/junit.xml",
+        "say_test.py"
+      ],
+      "returncode": 0,
+      "summary": "20 passed in 0.01s",
+      "executed": 20,
+      "cases": {
+        "test_a_big_number": "passed",
+        "test_fourteen": "passed",
+        "test_nine_hundred_ninety_nine": "passed",
+        "test_ninety_nine": "passed",
+        "test_numbers_above_999_999_999_999_are_out_of_range": "passed",
+        "test_numbers_below_zero_are_out_of_range": "passed",
+        "test_one": "passed",
+        "test_one_billion": "passed",
+        "test_one_hundred": "passed",
+        "test_one_hundred_seventy": "passed",
+        "test_one_hundred_twenty_three": "passed",
+        "test_one_million": "passed",
+        "test_one_million_two_thousand_three_hundred_forty_five": "passed",
+        "test_one_thousand": "passed",
+        "test_one_thousand_two_hundred_thirty_four": "passed",
+        "test_thirty": "passed",
+        "test_twenty": "passed",
+        "test_twenty_two": "passed",
+        "test_two_hundred": "passed",
+        "test_zero": "passed"
+      },
+      "stderr_tail": []
+    },
+    "learner_stub": {
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--junitxml=<scratch>/junit.xml",
+        "say_test.py"
+      ],
+      "returncode": 1,
+      "summary": "20 failed in 0.03s",
+      "executed": 20,
+      "cases": {
+        "test_a_big_number": "failed",
+        "test_fourteen": "failed",
+        "test_nine_hundred_ninety_nine": "failed",
+        "test_ninety_nine": "failed",
+        "test_numbers_above_999_999_999_999_are_out_of_range": "failed",
+        "test_numbers_below_zero_are_out_of_range": "failed",
+        "test_one": "failed",
+        "test_one_billion": "failed",
+        "test_one_hundred": "failed",
+        "test_one_hundred_seventy": "failed",
+        "test_one_hundred_twenty_three": "failed",
+        "test_one_million": "failed",
+        "test_one_million_two_thousand_three_hundred_forty_five": "failed",
+        "test_one_thousand": "failed",
+        "test_one_thousand_two_hundred_thirty_four": "failed",
+        "test_thirty": "failed",
+        "test_twenty": "failed",
+        "test_twenty_two": "failed",
+        "test_two_hundred": "failed",
+        "test_zero": "failed"
+      },
+      "stderr_tail": []
+    },
+    "mutant_misspelt_fourteen": {
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--junitxml=<scratch>/junit.xml",
+        "say_test.py"
+      ],
+      "returncode": 1,
+      "summary": "1 failed, 19 passed in 0.02s",
+      "executed": 20,
+      "cases": {
+        "test_a_big_number": "passed",
+        "test_fourteen": "failed",
+        "test_nine_hundred_ninety_nine": "passed",
+        "test_ninety_nine": "passed",
+        "test_numbers_above_999_999_999_999_are_out_of_range": "passed",
+        "test_numbers_below_zero_are_out_of_range": "passed",
+        "test_one": "passed",
+        "test_one_billion": "passed",
+        "test_one_hundred": "passed",
+        "test_one_hundred_seventy": "passed",
+        "test_one_hundred_twenty_three": "passed",
+        "test_one_million": "passed",
+        "test_one_million_two_thousand_three_hundred_forty_five": "passed",
+        "test_one_thousand": "passed",
+        "test_one_thousand_two_hundred_thirty_four": "passed",
+        "test_thirty": "passed",
+        "test_twenty": "passed",
+        "test_twenty_two": "passed",
+        "test_two_hundred": "passed",
+        "test_zero": "passed"
+      },
+      "stderr_tail": []
+    },
+    "zero_test_run": {
+      "command": [
+        "python3",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "--junitxml=<scratch>/junit.xml",
+        "-k",
+        "no_such_case",
+        "say_test.py"
+      ],
+      "returncode": 5,
+      "summary": "20 deselected in 0.00s",
+      "executed": 0,
+      "cases": {},
+      "stderr_tail": []
+    }
+  },
+  "isolated_runner_runs": [
+    {
+      "label": "real reference",
+      "command": [
+        "python3",
+        "tools/course_checks/r36-t059.py",
+        "--json"
+      ],
+      "interrupted_with_sigint": false,
+      "exit_status": 0,
+      "runner_reason": "20 tests passed",
+      "executed": 20,
+      "passed": 20,
+      "failed": 0,
+      "scratch_dir": "/var/folders/fw/ygkmmczs5yvdhbw8ygyz87cm0000gp/T/r36-t059-say-u3dbnyrb",
+      "scratch_removed": true,
+      "learner_hashes_before": {
+        "say.py": "fc830aaf33f2823731d13fa0f4adce9ab00a71a8906954d0b3c7c31063827f93",
+        "say_test.py": "5c635c3def5ccc758abb54b6ab2dd1e3e1e77bf91ebd6c01b331c2905d77353a"
+      },
+      "learner_hashes_after": {
+        "say.py": "fc830aaf33f2823731d13fa0f4adce9ab00a71a8906954d0b3c7c31063827f93",
+        "say_test.py": "5c635c3def5ccc758abb54b6ab2dd1e3e1e77bf91ebd6c01b331c2905d77353a"
+      },
+      "learner_files_unchanged": true,
+      "runner_saw_learner_files_unchanged": true,
+      "expected_exit_status": 0
+    },
+    {
+      "label": "learner stub",
+      "command": [
+        "python3",
+        "tools/course_checks/r36-t059.py",
+        "--json",
+        "--implementation",
+        "stub"
+      ],
+      "interrupted_with_sigint": false,
+      "exit_status": 1,
+      "runner_reason": "20 of 20 tests did not pass",
+      "executed": 20,
+      "passed": 0,
+      "failed": 20,
+      "scratch_dir": "/var/folders/fw/ygkmmczs5yvdhbw8ygyz87cm0000gp/T/r36-t059-say-t42qclbd",
+      "scratch_removed": true,
+      "learner_hashes_before": {
+        "say.py": "fc830aaf33f2823731d13fa0f4adce9ab00a71a8906954d0b3c7c31063827f93",
+        "say_test.py": "5c635c3def5ccc758abb54b6ab2dd1e3e1e77bf91ebd6c01b331c2905d77353a"
+      },
+      "learner_hashes_after": {
+        "say.py": "fc830aaf33f2823731d13fa0f4adce9ab00a71a8906954d0b3c7c31063827f93",
+        "say_test.py": "5c635c3def5ccc758abb54b6ab2dd1e3e1e77bf91ebd6c01b331c2905d77353a"
+      },
+      "learner_files_unchanged": true,
+      "runner_saw_learner_files_unchanged": true,
+      "expected_exit_status": 1
+    },
+    {
+      "label": "deliberately failing reference",
+      "command": [
+        "python3",
+        "tools/course_checks/r36-t059.py",
+        "--json",
+        "--implementation",
+        "/var/folders/fw/ygkmmczs5yvdhbw8ygyz87cm0000gp/T/R36-T059-trr3_zel/failing_reference.py"
+      ],
+      "interrupted_with_sigint": false,
+      "exit_status": 1,
+      "runner_reason": "1 of 20 tests did not pass",
+      "executed": 20,
+      "passed": 19,
+      "failed": 1,
+      "scratch_dir": "/var/folders/fw/ygkmmczs5yvdhbw8ygyz87cm0000gp/T/r36-t059-say-ymissqur",
+      "scratch_removed": true,
+      "learner_hashes_before": {
+        "say.py": "fc830aaf33f2823731d13fa0f4adce9ab00a71a8906954d0b3c7c31063827f93",
+        "say_test.py": "5c635c3def5ccc758abb54b6ab2dd1e3e1e77bf91ebd6c01b331c2905d77353a"
+      },
+      "learner_hashes_after": {
+        "say.py": "fc830aaf33f2823731d13fa0f4adce9ab00a71a8906954d0b3c7c31063827f93",
+        "say_test.py": "5c635c3def5ccc758abb54b6ab2dd1e3e1e77bf91ebd6c01b331c2905d77353a"
+      },
+      "learner_files_unchanged": true,
+      "runner_saw_learner_files_unchanged": true,
+      "expected_exit_status": 1
+    },
+    {
+      "label": "empty test selection",
+      "command": [
+        "python3",
+        "tools/course_checks/r36-t059.py",
+        "--json",
+        "-k",
+        "no_such_case"
+      ],
+      "interrupted_with_sigint": false,
+      "exit_status": 5,
+      "runner_reason": "no tests ran",
+      "executed": 0,
+      "passed": 0,
+      "failed": 0,
+      "scratch_dir": "/var/folders/fw/ygkmmczs5yvdhbw8ygyz87cm0000gp/T/r36-t059-say-umyp7w21",
+      "scratch_removed": true,
+      "learner_hashes_before": {
+        "say.py": "fc830aaf33f2823731d13fa0f4adce9ab00a71a8906954d0b3c7c31063827f93",
+        "say_test.py": "5c635c3def5ccc758abb54b6ab2dd1e3e1e77bf91ebd6c01b331c2905d77353a"
+      },
+      "learner_hashes_after": {
+        "say.py": "fc830aaf33f2823731d13fa0f4adce9ab00a71a8906954d0b3c7c31063827f93",
+        "say_test.py": "5c635c3def5ccc758abb54b6ab2dd1e3e1e77bf91ebd6c01b331c2905d77353a"
+      },
+      "learner_files_unchanged": true,
+      "runner_saw_learner_files_unchanged": true,
+      "expected_exit_status": 5
+    },
+    {
+      "label": "interrupted run (SIGINT)",
+      "command": [
+        "python3",
+        "tools/course_checks/r36-t059.py",
+        "--json",
+        "--implementation",
+        "/var/folders/fw/ygkmmczs5yvdhbw8ygyz87cm0000gp/T/R36-T059-trr3_zel/slow_reference.py"
+      ],
+      "interrupted_with_sigint": true,
+      "exit_status": 2,
+      "runner_reason": "interrupted; the pytest child was stopped",
+      "executed": null,
+      "passed": null,
+      "failed": null,
+      "scratch_dir": "/var/folders/fw/ygkmmczs5yvdhbw8ygyz87cm0000gp/T/r36-t059-say-89bavca6",
+      "scratch_removed": true,
+      "learner_hashes_before": {
+        "say.py": "fc830aaf33f2823731d13fa0f4adce9ab00a71a8906954d0b3c7c31063827f93",
+        "say_test.py": "5c635c3def5ccc758abb54b6ab2dd1e3e1e77bf91ebd6c01b331c2905d77353a"
+      },
+      "learner_hashes_after": {
+        "say.py": "fc830aaf33f2823731d13fa0f4adce9ab00a71a8906954d0b3c7c31063827f93",
+        "say_test.py": "5c635c3def5ccc758abb54b6ab2dd1e3e1e77bf91ebd6c01b331c2905d77353a"
+      },
+      "learner_files_unchanged": true,
+      "runner_saw_learner_files_unchanged": true,
+      "expected_exit_status": 2
+    }
+  ],
+  "maintenance_doc_checks": {
+    "documents_command": true,
+    "documents_every_exit_status": true,
+    "documents_tool_requirements": true,
+    "states_real_case_count": true,
+    "names_config_paths": true
+  }
+}
