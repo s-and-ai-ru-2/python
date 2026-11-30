@@ -1,0 +1,58 @@
+{
+  "task": "R36-T038",
+  "exercise": "diamond",
+  "resolved_paths": {
+    "solution": "diamond.py",
+    "test": "diamond_test.py",
+    "example": ".meta/example.py",
+    "config": ".meta/config.json",
+    "maintenance_doc": "docs/maintenance/diamond.md",
+    "validator_tool": "tools/course_checks/r36-t038.py"
+  },
+  "tool_versions": {
+    "python": "3.14.7",
+    "pytest": "pytest 9.2.0"
+  },
+  "real_config_validation": {
+    "status": "valid",
+    "exercise_root": "/Users/mehrotra/.gemini/antigravity/scratch/python/exercises/practice/diamond",
+    "resolved_files": {
+      "solution": [
+        "diamond.py"
+      ],
+      "test": [
+        "diamond_test.py"
+      ],
+      "example": [
+        ".meta/example.py"
+      ]
+    }
+  },
+  "invalid_fixtures_tested": {
+    "missing_reference": {
+      "failed_as_expected": true,
+      "error_message": "Declared file does not exist in files.example: .meta/nonexistent_example.py (resolved to /Users/mehrotra/.gemini/antigravity/scratch/python/exercises/practice/diamond/.meta/nonexistent_example.py)"
+    },
+    "missing_test": {
+      "failed_as_expected": true,
+      "error_message": "Declared file does not exist in files.test: missing_diamond_test.py (resolved to /Users/mehrotra/.gemini/antigravity/scratch/python/exercises/practice/diamond/missing_diamond_test.py)"
+    },
+    "outside_exercise": {
+      "failed_as_expected": true,
+      "error_message": "Parent directory traversal rejected in files.solution: ../outside_solution.py"
+    }
+  },
+  "required_test_cases": [
+    "test_degenerate_case_with_a_single_a_row",
+    "test_degenerate_case_with_no_row_containing_3_distinct_groups_of_spaces",
+    "test_smallest_non_degenerate_case_with_odd_diamond_side_length"
+  ],
+  "pytest_run": {
+    "command": "/opt/homebrew/opt/python@3.14/bin/python3.14 -m pytest -q diamond_test.py",
+    "return_code": 0,
+    "passed_count": 5,
+    "stdout": ".....                                                                    [100%]\n5 passed in 0.00s"
+  },
+  "learner_stub_unsolved": true,
+  "learner_stub_unchanged": true
+}

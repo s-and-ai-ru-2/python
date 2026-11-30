@@ -1,0 +1,46 @@
+{
+  "task": "R36-T040",
+  "exercise": "markdown",
+  "resolved_paths": {
+    "solution": "markdown.py",
+    "test": "markdown_test.py",
+    "example": ".meta/example.py",
+    "hints": ".docs/hints.md"
+  },
+  "tool_versions": {
+    "python": "3.14.7",
+    "pytest": "pytest 9.2.0"
+  },
+  "required_test_cases": [
+    "test_parses_normal_text_as_a_paragraph",
+    "test_parsing_italics",
+    "test_parsing_bold_text"
+  ],
+  "decision_table_verification": {
+    "test_parses_normal_text_as_a_paragraph": {
+      "input": "This will be a paragraph",
+      "expected": "<p>This will be a paragraph</p>",
+      "actual": "<p>This will be a paragraph</p>",
+      "matched": true
+    },
+    "test_parsing_italics": {
+      "input": "_This will be italic_",
+      "expected": "<p><em>This will be italic</em></p>",
+      "actual": "<p><em>This will be italic</em></p>",
+      "matched": true
+    },
+    "test_parsing_bold_text": {
+      "input": "__This will be bold__",
+      "expected": "<p><strong>This will be bold</strong></p>",
+      "actual": "<p><strong>This will be bold</strong></p>",
+      "matched": true
+    }
+  },
+  "pytest_run": {
+    "command": "/opt/homebrew/opt/python@3.14/bin/python3.14 -m pytest -q markdown_test.py",
+    "return_code": 0,
+    "passed_count": 17,
+    "stdout": ".................                                                        [100%]\n17 passed in 0.01s"
+  },
+  "learner_file_unmodified": true
+}
