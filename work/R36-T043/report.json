@@ -1,0 +1,37 @@
+{
+  "task_id": "R36-T043",
+  "exercise": "bottle-song",
+  "canonical_cases": {
+    "total": 7,
+    "included": 7,
+    "excluded": 0
+  },
+  "mutation": {
+    "original_condition": "if number -1 == 1:",
+    "mutant_condition": "if number == 1:",
+    "rejecting_test": "test_verse_with_2_bottles",
+    "rejecting_uuid": "f61f3c97-131f-459e-b40a-7428f3ed99d9",
+    "diagnostic_input": "recite(start=2)",
+    "expected_final_line": "There'll be one green bottle hanging on the wall.",
+    "mutant_final_line": "There'll be one green bottles hanging on the wall.",
+    "generic_verses_pass_on_mutant": [
+      "test_first_generic_verse",
+      "test_last_generic_verse"
+    ]
+  },
+  "original_pytest": {
+    "returncode": 0,
+    "passed": 7
+  },
+  "mutant_pytest": {
+    "returncode": 1,
+    "rejected_as_expected": true
+  },
+  "learner_solution_unchanged": true,
+  "tool_versions": {
+    "python": "Python 3.13.18",
+    "pytest": "pytest 8.4.2",
+    "git": "git version 2.50.1 (Apple Git-155)"
+  },
+  "status": "passed"
+}
