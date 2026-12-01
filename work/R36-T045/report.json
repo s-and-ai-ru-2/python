@@ -1,0 +1,56 @@
+{
+  "task_id": "R36-T045",
+  "exercise": "anagram",
+  "canonical_cases": {
+    "total": 22,
+    "enabled": 18,
+    "excluded": 4
+  },
+  "pytest": {
+    "returncode": 0,
+    "passed": 18,
+    "required_named_tests_passed": [
+      "test_no_matches",
+      "test_detects_two_anagrams",
+      "test_does_not_detect_anagram_subsets"
+    ]
+  },
+  "benchmark_summary": [
+    {
+      "candidate_count": 10,
+      "word_length": 8,
+      "repetitions": 7,
+      "median_ms": 0.0034,
+      "correctness_verified": true
+    },
+    {
+      "candidate_count": 100,
+      "word_length": 8,
+      "repetitions": 7,
+      "median_ms": 0.032,
+      "correctness_verified": true
+    },
+    {
+      "candidate_count": 1000,
+      "word_length": 8,
+      "repetitions": 7,
+      "median_ms": 0.3155,
+      "correctness_verified": true
+    },
+    {
+      "candidate_count": 5000,
+      "word_length": 8,
+      "repetitions": 7,
+      "median_ms": 1.5654,
+      "correctness_verified": true
+    }
+  ],
+  "learner_solution_unchanged": true,
+  "generated_tests_unchanged": true,
+  "tool_versions": {
+    "python": "Python 3.13.18",
+    "pytest": "pytest 8.4.2",
+    "git": "git version 2.50.1 (Apple Git-155)"
+  },
+  "status": "passed"
+}

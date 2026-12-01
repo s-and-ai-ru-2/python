@@ -1,0 +1,86 @@
+{
+  "input_size_definition": "candidate_count N (with fixed 8-char ASCII alphabetic words)",
+  "repetitions_per_size": 7,
+  "results": [
+    {
+      "candidate_count": 10,
+      "word_length": 8,
+      "repetitions": 7,
+      "expected_match_count": 2,
+      "actual_match_count": 2,
+      "correctness_verified": true,
+      "timings_ms": [
+        0.004,
+        0.0035,
+        0.0033,
+        0.0032,
+        0.0033,
+        0.0035,
+        0.0034
+      ],
+      "median_ms": 0.0034,
+      "min_ms": 0.0032,
+      "max_ms": 0.004
+    },
+    {
+      "candidate_count": 100,
+      "word_length": 8,
+      "repetitions": 7,
+      "expected_match_count": 20,
+      "actual_match_count": 20,
+      "correctness_verified": true,
+      "timings_ms": [
+        0.0319,
+        0.0319,
+        0.032,
+        0.0319,
+        0.032,
+        0.0321,
+        0.032
+      ],
+      "median_ms": 0.032,
+      "min_ms": 0.0319,
+      "max_ms": 0.0321
+    },
+    {
+      "candidate_count": 1000,
+      "word_length": 8,
+      "repetitions": 7,
+      "expected_match_count": 200,
+      "actual_match_count": 200,
+      "correctness_verified": true,
+      "timings_ms": [
+        0.318,
+        0.3155,
+        0.3163,
+        0.3164,
+        0.315,
+        0.3139,
+        0.3132
+      ],
+      "median_ms": 0.3155,
+      "min_ms": 0.3132,
+      "max_ms": 0.318
+    },
+    {
+      "candidate_count": 5000,
+      "word_length": 8,
+      "repetitions": 7,
+      "expected_match_count": 1000,
+      "actual_match_count": 1000,
+      "correctness_verified": true,
+      "timings_ms": [
+        1.5654,
+        1.5633,
+        1.5627,
+        1.5642,
+        1.6775,
+        1.573,
+        1.5902
+      ],
+      "median_ms": 1.5654,
+      "min_ms": 1.5627,
+      "max_ms": 1.6775
+    }
+  ]
+}

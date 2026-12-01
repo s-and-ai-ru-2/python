@@ -1,0 +1,34 @@
+$ /Users/gorish/Desktop/NST-GitHub/python/.venv/bin/python3 -m pytest -q
+returncode: 0
+
+..................                                                       [100%]
+18 passed in 0.01s
+
+=== Verbose ===
+============================= test session starts ==============================
+platform darwin -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0 -- /Users/gorish/Desktop/NST-GitHub/python/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /private/var/folders/p2/g3pfpg1j1v323c6_lmbq6cxh0000gn/T/r36_t045_2x6pttzc/anagram
+plugins: platformdirs-4.14.9, subtests-0.14.2
+collecting ... collected 18 items
+
+anagram_test.py::AnagramTest::test_anagrams_must_use_all_letters_exactly_once PASSED [  5%]
+anagram_test.py::AnagramTest::test_detects_anagram PASSED                [ 11%]
+anagram_test.py::AnagramTest::test_detects_anagrams_case_insensitively PASSED [ 16%]
+anagram_test.py::AnagramTest::test_detects_anagrams_using_case_insensitive_possible_matches PASSED [ 22%]
+anagram_test.py::AnagramTest::test_detects_anagrams_using_case_insensitive_subject PASSED [ 27%]
+anagram_test.py::AnagramTest::test_detects_multiple_anagrams_with_different_case PASSED [ 33%]
+anagram_test.py::AnagramTest::test_detects_three_anagrams PASSED         [ 38%]
+anagram_test.py::AnagramTest::test_detects_two_anagrams PASSED           [ 44%]
+anagram_test.py::AnagramTest::test_different_characters_may_have_the_same_bytes PASSED [ 50%]
+anagram_test.py::AnagramTest::test_does_not_detect_an_anagram_if_the_original_word_is_repeated PASSED [ 55%]
+anagram_test.py::AnagramTest::test_does_not_detect_anagram_subsets PASSED [ 61%]
+anagram_test.py::AnagramTest::test_does_not_detect_non_anagrams_with_identical_checksum PASSED [ 66%]
+anagram_test.py::AnagramTest::test_handles_case_of_greek_letters PASSED  [ 72%]
+anagram_test.py::AnagramTest::test_no_matches PASSED                     [ 77%]
+anagram_test.py::AnagramTest::test_words_are_not_anagrams_of_themselves PASSED [ 83%]
+anagram_test.py::AnagramTest::test_words_are_not_anagrams_of_themselves_even_if_letter_case_is_completely_different PASSED [ 88%]
+anagram_test.py::AnagramTest::test_words_are_not_anagrams_of_themselves_even_if_letter_case_is_partially_different PASSED [ 94%]
+anagram_test.py::AnagramTest::test_words_other_than_themselves_can_be_anagrams PASSED [100%]
+
+============================== 18 passed in 0.01s ==============================
