@@ -1,0 +1,90 @@
+{
+  "task_id": "R36-T047",
+  "exercise": "exercises/practice/accumulate",
+  "resolved_paths": {
+    "solution": "accumulate.py",
+    "test": "accumulate_test.py",
+    "example": ".meta/example.py"
+  },
+  "tool_versions": {
+    "python": "3.15.2",
+    "pytest": "pytest 9.2.0"
+  },
+  "learner_stub": {
+    "path": "exercises/practice/accumulate/accumulate.py",
+    "sha256": "9c5c28bc0d55ee12e3aff76dff07e025f202d386f99196761d0df2c67a95708c",
+    "unsolved_verified": true,
+    "executed_cases": 6,
+    "failed_count": 6
+  },
+  "reference": {
+    "source": "exercises/practice/accumulate/.meta/example.py",
+    "returncode": 0,
+    "executed_cases": 6,
+    "passed_count": 6,
+    "named_cases": {
+      "test_empty_sequence": true,
+      "test_pow": true,
+      "test_divmod": true
+    },
+    "passed_names": [
+      "test_capitalize",
+      "test_composition",
+      "test_divmod",
+      "test_empty_sequence",
+      "test_pow",
+      "test_recursive"
+    ],
+    "summary": "6 passed in 0.01s"
+  },
+  "micro_examples": [
+    {
+      "name": "non_mutating_copy_for_append",
+      "code": "original = [10, 20, 30]\nresults = []\nfor value in original:\n    results.append(value * 2)",
+      "expected": {
+        "results": [
+          20,
+          40,
+          60
+        ],
+        "original": [
+          10,
+          20,
+          30
+        ]
+      },
+      "actual": {
+        "results": [
+          20,
+          40,
+          60
+        ],
+        "original": [
+          10,
+          20,
+          30
+        ]
+      }
+    },
+    {
+      "name": "contrasting_inplace_mutation_pitfall",
+      "code": "original = [10, 20, 30]\nfor index in range(len(original)):\n    original[index] = original[index] * 2\n\nimmutable = (10, 20, 30)\ntry:\n    immutable[0] = immutable[0] * 2\nexcept TypeError as exc:\n    pitfall_error = type(exc).__name__",
+      "expected": {
+        "original": [
+          20,
+          40,
+          60
+        ],
+        "pitfall_error": "TypeError"
+      },
+      "actual": {
+        "original": [
+          20,
+          40,
+          60
+        ],
+        "pitfall_error": "TypeError"
+      }
+    }
+  ]
+}
