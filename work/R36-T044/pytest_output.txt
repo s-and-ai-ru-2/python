@@ -1,0 +1,29 @@
+=== Before (origin/main): /Users/gorish/Desktop/NST-GitHub/python/.venv/bin/python3 -m pytest -q (rc=0) ===
+...........                                                              [100%]
+11 passed in 0.00s
+
+=== After (refactored): /Users/gorish/Desktop/NST-GitHub/python/.venv/bin/python3 -m pytest -q (rc=0) ===
+...........                                                              [100%]
+11 passed in 0.00s
+
+=== After verbose ===
+============================= test session starts ==============================
+platform darwin -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0 -- /Users/gorish/Desktop/NST-GitHub/python/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /private/var/folders/p2/g3pfpg1j1v323c6_lmbq6cxh0000gn/T/r36_t044_5i2pvf6b/after
+plugins: platformdirs-4.14.9, subtests-0.14.2
+collecting ... collected 11 items
+
+series_test.py::SeriesTest::test_empty_series_is_invalid PASSED          [  9%]
+series_test.py::SeriesTest::test_slice_length_cannot_be_negative PASSED  [ 18%]
+series_test.py::SeriesTest::test_slice_length_cannot_be_zero PASSED      [ 27%]
+series_test.py::SeriesTest::test_slice_length_is_too_large PASSED        [ 36%]
+series_test.py::SeriesTest::test_slice_length_is_way_too_large PASSED    [ 45%]
+series_test.py::SeriesTest::test_slices_can_include_duplicates PASSED    [ 54%]
+series_test.py::SeriesTest::test_slices_of_a_long_series PASSED          [ 63%]
+series_test.py::SeriesTest::test_slices_of_one_from_one PASSED           [ 72%]
+series_test.py::SeriesTest::test_slices_of_one_from_two PASSED           [ 81%]
+series_test.py::SeriesTest::test_slices_of_two PASSED                    [ 90%]
+series_test.py::SeriesTest::test_slices_of_two_overlap PASSED            [100%]
+
+============================== 11 passed in 0.01s ==============================

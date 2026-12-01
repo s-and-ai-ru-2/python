@@ -8,4 +8,6 @@ def slices(series, length):
     elif len(series) < length:
         raise ValueError('slice length cannot be greater than series length')
 
-    return [series[idx:idx + length] for idx in range(len(series) - length + 1)]
+    # A series of length N has (N - length + 1) contiguous slices; each starts at 0 <= start <= N - length.
+    slice_count = len(series) - length + 1
+    return [series[start:start + length] for start in range(slice_count)]

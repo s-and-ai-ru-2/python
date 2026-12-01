@@ -1,0 +1,188 @@
+{
+  "task_id": "R36-T044",
+  "exercise": "series",
+  "canonical_cases": {
+    "total": 11,
+    "included": 11,
+    "excluded": 0
+  },
+  "before_pytest": {
+    "returncode": 0,
+    "passed": 11
+  },
+  "after_pytest": {
+    "returncode": 0,
+    "passed": 11
+  },
+  "before_after_identical": true,
+  "learner_solution_unchanged": true,
+  "generated_tests_unchanged": true,
+  "tool_versions": {
+    "python": "Python 3.13.18",
+    "pytest": "pytest 8.4.2",
+    "git": "git version 2.50.1 (Apple Git-155)"
+  },
+  "cases": [
+    {
+      "uuid": "7ae7a46a-d992-4c2a-9c15-a112d125ebad",
+      "test_function": "test_slices_of_one_from_one",
+      "input": {
+        "series": "1",
+        "length": 1
+      },
+      "expected": [
+        "1"
+      ],
+      "actual": [
+        "1"
+      ]
+    },
+    {
+      "uuid": "3143b71d-f6a5-4221-aeae-619f906244d2",
+      "test_function": "test_slices_of_one_from_two",
+      "input": {
+        "series": "12",
+        "length": 1
+      },
+      "expected": [
+        "1",
+        "2"
+      ],
+      "actual": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "uuid": "dbb68ff5-76c5-4ccd-895a-93dbec6d5805",
+      "test_function": "test_slices_of_two",
+      "input": {
+        "series": "35",
+        "length": 2
+      },
+      "expected": [
+        "35"
+      ],
+      "actual": [
+        "35"
+      ]
+    },
+    {
+      "uuid": "19bbea47-c987-4e11-a7d1-e103442adf86",
+      "test_function": "test_slices_of_two_overlap",
+      "input": {
+        "series": "9142",
+        "length": 2
+      },
+      "expected": [
+        "91",
+        "14",
+        "42"
+      ],
+      "actual": [
+        "91",
+        "14",
+        "42"
+      ]
+    },
+    {
+      "uuid": "8e17148d-ba0a-4007-a07f-d7f87015d84c",
+      "test_function": "test_slices_can_include_duplicates",
+      "input": {
+        "series": "777777",
+        "length": 3
+      },
+      "expected": [
+        "777",
+        "777",
+        "777",
+        "777"
+      ],
+      "actual": [
+        "777",
+        "777",
+        "777",
+        "777"
+      ]
+    },
+    {
+      "uuid": "bd5b085e-f612-4f81-97a8-6314258278b0",
+      "test_function": "test_slices_of_a_long_series",
+      "input": {
+        "series": "918493904243",
+        "length": 5
+      },
+      "expected": [
+        "91849",
+        "18493",
+        "84939",
+        "49390",
+        "93904",
+        "39042",
+        "90424",
+        "04243"
+      ],
+      "actual": [
+        "91849",
+        "18493",
+        "84939",
+        "49390",
+        "93904",
+        "39042",
+        "90424",
+        "04243"
+      ]
+    },
+    {
+      "uuid": "6d235d85-46cf-4fae-9955-14b6efef27cd",
+      "test_function": "test_slice_length_is_too_large",
+      "input": {
+        "series": "12345",
+        "length": 6
+      },
+      "expected": "ValueError: slice length cannot be greater than series length",
+      "actual": "ValueError: slice length cannot be greater than series length"
+    },
+    {
+      "uuid": "d7957455-346d-4e47-8e4b-87ed1564c6d7",
+      "test_function": "test_slice_length_is_way_too_large",
+      "input": {
+        "series": "12345",
+        "length": 42
+      },
+      "expected": "ValueError: slice length cannot be greater than series length",
+      "actual": "ValueError: slice length cannot be greater than series length"
+    },
+    {
+      "uuid": "d34004ad-8765-4c09-8ba1-ada8ce776806",
+      "test_function": "test_slice_length_cannot_be_zero",
+      "input": {
+        "series": "12345",
+        "length": 0
+      },
+      "expected": "ValueError: slice length cannot be zero",
+      "actual": "ValueError: slice length cannot be zero"
+    },
+    {
+      "uuid": "10ab822d-8410-470a-a85d-23fbeb549e54",
+      "test_function": "test_slice_length_cannot_be_negative",
+      "input": {
+        "series": "123",
+        "length": -1
+      },
+      "expected": "ValueError: slice length cannot be negative",
+      "actual": "ValueError: slice length cannot be negative"
+    },
+    {
+      "uuid": "c7ed0812-0e4b-4bf3-99c4-28cbbfc246a2",
+      "test_function": "test_empty_series_is_invalid",
+      "input": {
+        "series": "",
+        "length": 1
+      },
+      "expected": "ValueError: series cannot be empty",
+      "actual": "ValueError: series cannot be empty"
+    }
+  ],
+  "status": "passed"
+}

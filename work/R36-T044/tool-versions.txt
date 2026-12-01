@@ -1,0 +1,4 @@
+R36-T044 tool versions
+Python 3.13.18
+pytest 8.4.2
+git version 2.50.1 (Apple Git-155)
