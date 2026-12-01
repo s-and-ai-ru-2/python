@@ -1,0 +1,28 @@
+{
+  "task": "R36-T042",
+  "exercise": "ocr-numbers",
+  "inputs": [
+    ".problem-specifications/exercises/ocr-numbers/canonical-data.json",
+    "exercises/practice/ocr-numbers/.meta/tests.toml",
+    "exercises/practice/ocr-numbers/.meta/template.j2"
+  ],
+  "expected": {
+    "canonical_cases": 17,
+    "generation_comparison": "identical after timestamp normalization",
+    "learner_solution_modified": false
+  },
+  "actual": {
+    "canonical_cases": 17,
+    "reference_tests_passed": 17,
+    "generation_comparison": "passed",
+    "learner_solution_modified": false,
+    "generator_check_exit_code": 0
+  },
+  "tool_versions": {
+    "python": "3.13.18",
+    "pytest": "8.4.2",
+    "black": "25.1.0",
+    "git": "2.50.1"
+  },
+  "status": "passed"
+}

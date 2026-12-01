@@ -1,0 +1,9 @@
+PASS: Two fresh generations match after timestamp normalization.
+PASS: All 17 generated test cases are present.
+.................                                                        [100%]
+17 passed in 0.01s
+
+PASS: Reference solution passed all 17 tests.
+PASS: Learner solution remains unchanged.
+
+ALL R36-T042 CHECKS PASSED.
