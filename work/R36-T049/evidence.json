@@ -1,0 +1,103 @@
+{
+  "task_id": "R36-T049",
+  "exercise": "exercises/practice/camicia",
+  "runner": "tools/course_checks/r36-t049.py",
+  "resolved_paths": {
+    "solution": "camicia.py",
+    "test": "camicia_test.py",
+    "example": ".meta/example.py"
+  },
+  "tool_versions": {
+    "python": "3.15.2",
+    "pytest": "pytest 9.2.0"
+  },
+  "learner_stub": {
+    "path": "exercises/practice/camicia/camicia.py",
+    "sha256": "7c4efaf5bc5ca3364e054d5ae384c6dc0ead442af2d7a527fa575737510ec62e",
+    "unsolved_verified": true,
+    "all_runs_hash_identical": true
+  },
+  "runs": {
+    "real_reference": {
+      "inputs": {
+        "solution": ".meta/example.py",
+        "k_expr": null
+      },
+      "expected": {
+        "runner_rc": 0,
+        "all_passed": true,
+        "temp_cleaned": true
+      },
+      "actual": {
+        "runner_rc": 0,
+        "child_returncode": 0,
+        "executed_cases": 28,
+        "passed_count": 28,
+        "failed_count": 0,
+        "named_cases": {
+          "test_two_cards_one_trick": true,
+          "test_three_cards_one_trick": true,
+          "test_four_cards_one_trick": true
+        },
+        "learner_unchanged": true,
+        "temp_cleaned": true
+      }
+    },
+    "learner_stub": {
+      "inputs": {
+        "solution": "camicia.py",
+        "k_expr": null
+      },
+      "expected": {
+        "runner_rc": 1,
+        "failed_gt_zero": true,
+        "temp_cleaned": true
+      },
+      "actual": {
+        "runner_rc": 1,
+        "child_returncode": 1,
+        "executed_cases": 28,
+        "failed_count": 28,
+        "learner_unchanged": true,
+        "temp_cleaned": true
+      }
+    },
+    "failing_reference": {
+      "inputs": {
+        "solution": "temporary_wrong_implementation",
+        "k_expr": null
+      },
+      "expected": {
+        "runner_rc": 1,
+        "failed_gt_zero": true,
+        "temp_cleaned": true
+      },
+      "actual": {
+        "runner_rc": 1,
+        "child_returncode": 1,
+        "executed_cases": 28,
+        "failed_count": 28,
+        "learner_unchanged": true,
+        "temp_cleaned": true
+      }
+    },
+    "empty_test_selection": {
+      "inputs": {
+        "solution": ".meta/example.py",
+        "k_expr": "__no_such_test_r36_t049__"
+      },
+      "expected": {
+        "runner_rc": 1,
+        "executed_cases": 0,
+        "temp_cleaned": true
+      },
+      "actual": {
+        "runner_rc": 1,
+        "child_returncode": 5,
+        "executed_cases": 0,
+        "learner_unchanged": true,
+        "temp_cleaned": true
+      }
+    }
+  }
+}
