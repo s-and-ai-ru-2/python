@@ -1,0 +1,97 @@
+{
+  "task_id": "R36-T048",
+  "exercise": "exercises/practice/food-chain",
+  "resolved_paths": {
+    "solution": "food_chain.py",
+    "test": "food_chain_test.py",
+    "example": ".meta/example.py"
+  },
+  "tool_versions": {
+    "python": "3.15.2",
+    "pytest": "pytest 9.2.0"
+  },
+  "learner_stub": {
+    "path": "exercises/practice/food-chain/food_chain.py",
+    "sha256": "d7c1f854251ec4677ff36fdabbc87ef0ebcff8e8559fdee91b52fdeb8c3dc6b5",
+    "unsolved_verified": true,
+    "executed_cases": 10,
+    "failed_count": 10
+  },
+  "reference": {
+    "source": "exercises/practice/food-chain/.meta/example.py",
+    "returncode": 0,
+    "executed_cases": 10,
+    "passed_count": 10,
+    "named_cases": {
+      "test_fly": true,
+      "test_spider": true,
+      "test_bird": true
+    },
+    "passed_names": [
+      "test_bird",
+      "test_cat",
+      "test_cow",
+      "test_dog",
+      "test_fly",
+      "test_full_song",
+      "test_goat",
+      "test_horse",
+      "test_multiple_verses",
+      "test_spider"
+    ],
+    "summary": "10 passed in 0.01s"
+  },
+  "metadata_check": {
+    "checker": "tools/course_checks/r36-t048.py",
+    "real_config": {
+      "exercise_dir": "/Users/geetesh-learner/Developer/PROJECTS/SNAI_PROJECTS/SnAI Programming Book/python/exercises/practice/food-chain",
+      "config_path": ".meta/config.json",
+      "resolved_files": {
+        "solution": [
+          "food_chain.py"
+        ],
+        "test": [
+          "food_chain_test.py"
+        ],
+        "example": [
+          ".meta/example.py"
+        ]
+      }
+    },
+    "invalid_fixtures": [
+      {
+        "fixture": "missing_reference",
+        "files_patch": {
+          "example": [
+            ".meta/missing_example.py"
+          ]
+        },
+        "expected_reason": "declared file does not exist",
+        "returncode": 1,
+        "stderr": "R36-T048 metadata check failed: example: declared file does not exist: .meta/missing_example.py"
+      },
+      {
+        "fixture": "missing_test",
+        "files_patch": {
+          "test": [
+            "missing_food_chain_test.py"
+          ]
+        },
+        "expected_reason": "declared file does not exist",
+        "returncode": 1,
+        "stderr": "R36-T048 metadata check failed: test: declared file does not exist: missing_food_chain_test.py"
+      },
+      {
+        "fixture": "outside_exercise_path",
+        "files_patch": {
+          "solution": [
+            "../outside.py"
+          ]
+        },
+        "expected_reason": "parent traversal not allowed",
+        "returncode": 1,
+        "stderr": "R36-T048 metadata check failed: solution: parent traversal not allowed: ../outside.py"
+      }
+    ]
+  }
+}
