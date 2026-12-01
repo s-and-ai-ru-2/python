@@ -1,0 +1,150 @@
+{
+  "task_id": "R36-T046",
+  "exercise": "exercises/practice/allergies",
+  "resolved_paths": {
+    "solution": "allergies.py",
+    "test": "allergies_test.py",
+    "example": ".meta/example.py"
+  },
+  "tool_versions": {
+    "python": "3.15.2",
+    "pytest": "pytest 9.2.0"
+  },
+  "learner_stub": {
+    "path": "exercises/practice/allergies/allergies.py",
+    "sha256": "2d0ef3333fa3298428a21f1ea445df0f7f4868d60921c24925e377b7bb14ef81",
+    "unsolved_verified": true,
+    "executed_cases": 50,
+    "failed_count": 50
+  },
+  "reference": {
+    "source": "exercises/practice/allergies/.meta/example.py",
+    "returncode": 0,
+    "executed_cases": 50,
+    "passed_count": 50,
+    "named_cases": {
+      "test_eggs_not_allergic_to_anything": true,
+      "test_allergic_only_to_eggs": true,
+      "test_allergic_to_eggs_and_something_else": true
+    },
+    "summary": "50 passed in 0.01s"
+  },
+  "alternative": {
+    "source": "work/R36-T046/alternative.py",
+    "returncode": 0,
+    "executed_cases": 50,
+    "passed_count": 50,
+    "named_cases": {
+      "test_eggs_not_allergic_to_anything": true,
+      "test_allergic_only_to_eggs": true,
+      "test_allergic_to_eggs_and_something_else": true
+    },
+    "summary": "50 passed in 0.01s"
+  },
+  "agreement": {
+    "same_executed_count": true,
+    "same_passed_set": true,
+    "named_cases_all_passed": true
+  },
+  "sample_comparisons": [
+    {
+      "case": "test_eggs_not_allergic_to_anything",
+      "inputs": {
+        "score": 0,
+        "item": "eggs"
+      },
+      "expected": false,
+      "reference_actual": false,
+      "alternative_actual": false
+    },
+    {
+      "case": "test_allergic_only_to_eggs",
+      "inputs": {
+        "score": 1,
+        "item": "eggs"
+      },
+      "expected": true,
+      "reference_actual": true,
+      "alternative_actual": true
+    },
+    {
+      "case": "test_allergic_to_eggs_and_something_else",
+      "inputs": {
+        "score": 3,
+        "item": "eggs"
+      },
+      "expected": true,
+      "reference_actual": true,
+      "alternative_actual": true
+    },
+    {
+      "case": "worked_example_score_34",
+      "inputs": {
+        "score": 34,
+        "item": null
+      },
+      "expected": [
+        "peanuts",
+        "chocolate"
+      ],
+      "reference_actual": [
+        "peanuts",
+        "chocolate"
+      ],
+      "alternative_actual": [
+        "peanuts",
+        "chocolate"
+      ]
+    },
+    {
+      "case": "worked_example_score_257",
+      "inputs": {
+        "score": 257,
+        "item": null
+      },
+      "expected": [
+        "eggs"
+      ],
+      "reference_actual": [
+        "eggs"
+      ],
+      "alternative_actual": [
+        "eggs"
+      ]
+    },
+    {
+      "case": "test_no_allergen_score_parts",
+      "inputs": {
+        "score": 509,
+        "item": null
+      },
+      "expected": [
+        "eggs",
+        "shellfish",
+        "strawberries",
+        "tomatoes",
+        "chocolate",
+        "pollen",
+        "cats"
+      ],
+      "reference_actual": [
+        "eggs",
+        "shellfish",
+        "strawberries",
+        "tomatoes",
+        "chocolate",
+        "pollen",
+        "cats"
+      ],
+      "alternative_actual": [
+        "eggs",
+        "shellfish",
+        "strawberries",
+        "tomatoes",
+        "chocolate",
+        "pollen",
+        "cats"
+      ]
+    }
+  ]
+}
