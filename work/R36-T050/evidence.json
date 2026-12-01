@@ -1,0 +1,87 @@
+{
+  "task_id": "R36-T050",
+  "exercise": "exercises/practice/dominoes",
+  "resolved_paths": {
+    "solution": "dominoes.py",
+    "test": "dominoes_test.py",
+    "example": ".meta/example.py"
+  },
+  "tool_versions": {
+    "python": "3.15.2",
+    "pytest": "pytest 9.2.0"
+  },
+  "learner_stub": {
+    "path": "exercises/practice/dominoes/dominoes.py",
+    "sha256": "89f1fede34db8dbd73fb7103476080307e769425049014bf60b7d5e632f9743b",
+    "unsolved_verified": true,
+    "executed_cases": 13,
+    "failed_count": 7
+  },
+  "reference": {
+    "source": "exercises/practice/dominoes/.meta/example.py",
+    "returncode": 0,
+    "executed_cases": 13,
+    "passed_count": 13,
+    "named_cases": {
+      "test_empty_input_empty_output": true,
+      "test_singleton_input_singleton_output": true,
+      "test_singleton_that_can_t_be_chained": true
+    },
+    "passed_names": [
+      "test_can_reverse_dominoes",
+      "test_can_t_be_chained",
+      "test_disconnected_double_loop",
+      "test_disconnected_simple",
+      "test_disconnected_single_isolated",
+      "test_empty_input_empty_output",
+      "test_need_backtrack",
+      "test_nine_elements",
+      "test_separate_loops",
+      "test_separate_three_domino_loops",
+      "test_singleton_input_singleton_output",
+      "test_singleton_that_can_t_be_chained",
+      "test_three_elements"
+    ],
+    "summary": "13 passed in 0.01s"
+  },
+  "contract_cases": [
+    {
+      "case": "test_empty_input_empty_output",
+      "input": [],
+      "expected": [],
+      "actual": []
+    },
+    {
+      "case": "test_singleton_input_singleton_output",
+      "input": [
+        [
+          1,
+          1
+        ]
+      ],
+      "expected": [
+        [
+          1,
+          1
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "case": "test_singleton_that_can_t_be_chained",
+      "input": [
+        [
+          1,
+          2
+        ]
+      ],
+      "expected": null,
+      "actual": null
+    }
+  ]
+}
